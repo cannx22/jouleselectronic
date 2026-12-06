@@ -147,7 +147,7 @@
               { type: 'focus', key: 'focus', label: 'Odak noktası', hint: 'Kırpılınca hangi kısım görünsün' },
             ] },
             { type: 'row', fields: [
-              { type: 'image', key: 'image', label: 'Arka plan görseli', hint: 'Yatay, en az 1920×1080 px. Video seçiliyse yüklenene kadar ve telefonda bu görsel gösterilir' },
+              { type: 'image', key: 'image', label: 'Arka plan görseli', hint: 'Yatay, en az 1920×1080 px. Video seçiliyse video yüklenene kadar bu görsel gösterilir' },
               { type: 'image', key: 'video', label: 'Arka plan videosu', video: true, hint: 'MP4, en fazla 60 MB; 10–20 sn, sessiz, 1080p önerilir' },
             ] },
             { type: 'text', key: 'eyebrow', label: 'Üst etiket' },

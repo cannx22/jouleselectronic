@@ -30,21 +30,20 @@
     targets.forEach((t) => io.observe(t));
   }
 
-  /* hero slider: autoplay, arrows, dots, swipe; video only on wide screens */
+  /* hero slider: autoplay, arrows, dots, swipe; video on all screens (not in data-saver mode) */
   const slider = $('[data-slider]');
   if (slider) {
     const slides = $$('.slide', slider);
     const dots = $$('.slider-dots button', slider);
     const ms = (parseFloat(slider.dataset.interval) || 7) * 1000;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wide = matchMedia('(min-width: 681px)').matches;
     const saveData = navigator.connection && navigator.connection.saveData;
     slider.style.setProperty('--slide-ms', ms + 'ms');
     let cur = 0, timer = null, hover = false;
 
     const playVideo = (slide) => {
       const v = $('video', slide);
-      if (!v || !wide || saveData) return;
+      if (!v || saveData) return;
       if (!v.src && v.dataset.src) {
         v.src = v.dataset.src;
         v.addEventListener('playing', () => v.classList.add('ready'), { once: true });
