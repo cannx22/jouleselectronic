@@ -87,8 +87,8 @@
         { type: 'text', path: 'site.mapEmbed', label: 'Google Haritalar yerleştirme adresi', mono: true,
           hint: 'Google Haritalar → Paylaş → Harita yerleştir → iframe içindeki src="…" adresini yapıştırın. Boş bırakılırsa harita gizlenir.' },
       ] },
-    { id: 'theme', title: 'Renkler', icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h8.5"/>',
-      desc: 'Sitenin tüm renk paleti buradan yönetilir. Değişiklikleri önizleme panelinde anında görebilirsiniz.',
+    { id: 'theme', title: 'Renkler & Efektler', icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h8.5"/>',
+      desc: 'Sitenin renk paleti ve fare/kaydırma efektleri buradan yönetilir. Değişiklikleri önizleme panelinde anında görebilirsiniz.',
       fields: [
         { type: 'presets' },
         { type: 'row', fields: [
@@ -100,6 +100,16 @@
           { type: 'color', path: 'theme.surface', label: 'Kart / panel zemini' },
         ] },
         { type: 'color', path: 'theme.ink', label: 'Metin rengi', hint: 'Alt bilgi zemininde de kullanılır' },
+        { type: 'heading', label: 'Etkileşim efektleri', hint: 'Yalnızca fareli cihazlarda çalışır; telefonda ve "hareketi azalt" ayarı açık cihazlarda otomatik kapanır.' },
+        { type: 'row', fields: [
+          { type: 'toggle', path: 'effects.cursor', label: 'Özel imleç', states: ['Açık', 'Kapalı'], hint: 'Nokta + halka; bağlantı ve butonların üzerinde büyür' },
+          { type: 'toggle', path: 'effects.trail', label: 'Fare izi', states: ['Açık', 'Kapalı'], hint: 'Farenin arkasında sönen ince çizgi' },
+        ] },
+        { type: 'row', fields: [
+          { type: 'toggle', path: 'effects.tilt', label: '3B kart eğimi & ışık', states: ['Açık', 'Kapalı'], hint: 'Kartlar fareye doğru eğilir, üzerinde ışık gezer' },
+          { type: 'toggle', path: 'effects.magnetic', label: 'Mıknatıslı butonlar', states: ['Açık', 'Kapalı'], hint: 'Butonlar fareye doğru hafifçe çekilir' },
+        ] },
+        { type: 'toggle', path: 'effects.circuit', label: 'Devre animasyonu', states: ['Açık', 'Kapalı'], hint: 'Koyu bölümlerde fareyi takip eden devre yolu ışıması' },
       ] },
     { id: 'menu', title: 'Menü & Üst Bar', anchor: 'top', icon: '<path d="M4 6h16M4 12h16M4 18h10"/>',
       desc: 'Üst menüdeki bağlantılar, sağdaki buton ve sayfanın en üstündeki bilgi şeridi.',
@@ -367,9 +377,10 @@
       case 'toggle': {
         const on = read(obj, f) !== false;
         const cb = h('input', { type: 'checkbox', checked: on });
-        const lab = h('span', { class: 'sw-text' }, on ? 'Yayında' : 'Gizli');
-        cb.addEventListener('change', () => { write(obj, f, cb.checked); lab.textContent = cb.checked ? 'Yayında' : 'Gizli'; box.classList.toggle('off', !cb.checked); buildNav(); });
-        const box = h('label', { class: 'f-toggle' + (on ? '' : ' off') }, h('span', { class: 'sw' }, cb, h('i')), h('span', {}, h('b', {}, f.label), lab));
+        const [yes, no] = f.states || ['Yayında', 'Gizli'];
+        const lab = h('span', { class: 'sw-text' }, on ? yes : no);
+        cb.addEventListener('change', () => { write(obj, f, cb.checked); lab.textContent = cb.checked ? yes : no; box.classList.toggle('off', !cb.checked); buildNav(); });
+        const box = h('label', { class: 'f-toggle' + (on ? '' : ' off') }, h('span', { class: 'sw' }, cb, h('i')), h('span', {}, h('b', {}, f.label), lab, f.hint ? h('small', { class: 'f-hint', style: 'display:block;margin-top:4px' }, f.hint) : null));
         return box;
       }
       case 'icon': {

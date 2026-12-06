@@ -528,3 +528,84 @@ button,input,textarea{font:inherit;color:inherit}
   .prod{flex-basis:88%}
   .mbar{grid-template-columns:1fr 1.3fr}
 }
+
+/* ===== etkilesim efektleri (public/js/fx.js) ===== */
+.fx-progress{position:fixed;left:0;top:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:120;pointer-events:none}
+.fx-top{position:fixed;right:28px;bottom:28px;z-index:55;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--ink) 45%,transparent);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,visibility .35s,transform .35s var(--ease),translate .3s var(--ease),background .25s}
+.fx-top.show{opacity:1;visibility:visible;transform:none}
+.fx-top:hover{background:var(--accent)}
+.fx-top svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fx-top circle{fill:none;stroke-width:2}
+.fx-top .trk{stroke:var(--line)}
+.fx-top .val{stroke:var(--accent);transition:stroke-dashoffset .1s linear}
+.fx-top:hover .val{stroke:var(--ink)}
+.fx-top path{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg);transform-origin:center}
+
+/* basliklar: kelime kelime */
+.js .reveal.split{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform .9s var(--ease)}
+.split.in .w>i{transform:none}
+
+/* gorseller perde gibi acilir */
+.js .about-media.reveal{opacity:1;transform:none}
+.js .about-media .am-main,.js .about-media .am-sub,.js .q-img.reveal{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease)}
+.js .about-media .am-sub{transition-delay:.35s}
+.js .q-img.reveal{opacity:1;transform:none}
+.js .about-media.in .am-main,.js .about-media.in .am-sub,.js .q-img.reveal.in{clip-path:inset(0)}
+.js .about-media .am-badge{opacity:0;transform:translateY(16px);transition:opacity .7s .7s,transform .7s .7s var(--ease)}
+.js .about-media.in .am-badge{opacity:1;transform:none}
+.am-main img,.q-img img{transition:transform 1.6s var(--ease)}
+.js .about-media:not(.in) .am-main img,.js .q-img.reveal:not(.in) img{transform:scale(1.15)}
+
+/* ozel imlec */
+.fx-cursor,.fx-cursor *{cursor:none!important}
+.fx-cursor input:not([type=radio]):not([type=checkbox]),.fx-cursor textarea,.fx-cursor select,.fx-cursor iframe,.fx-cursor [contenteditable]{cursor:auto!important}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .3s}
+.cur-on .cur-dot,.cur-on .cur-ring{opacity:1}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent)}
+.cur-dot.is-text{opacity:0!important}
+.cur-ring::before{content:"";position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);transition:transform .35s var(--ease),background .3s,border-color .3s,border-radius .35s var(--ease)}
+.cur-ring.on-dark::before{border-color:color-mix(in srgb,#fff 60%,transparent)}
+.cur-ring.is-hot::before{transform:scale(1.6);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.cur-ring.is-big::before{transform:scale(2.3);border-color:color-mix(in srgb,var(--accent) 70%,transparent);border-radius:0 50% 50% 50%}
+.cur-ring.has-label::before{transform:scale(2.1);background:var(--accent);border-color:var(--accent)}
+.cur-ring.is-down::before{transform:scale(.7)}
+.cur-ring.is-hot.is-down::before{transform:scale(1.25)}
+.cur-ring.is-text::before{transform:scale(0);opacity:0}
+.cur-ring span{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.6);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .25s,transform .35s var(--ease);white-space:nowrap}
+.cur-ring.has-label span{opacity:1;transform:translate(-50%,-50%)}
+.fx-ripple{position:fixed;z-index:199;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid var(--accent);pointer-events:none;animation:ripple .6s var(--ease) forwards}
+@keyframes ripple{to{transform:scale(6);opacity:0}}
+
+/* fare izi */
+.fx-trail{position:fixed;inset:0;width:100%;height:100%;z-index:198;pointer-events:none}
+
+/* kart isigi + 3B egim */
+.has-glow{position:relative;isolation:isolate}
+.fx-glow{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%);mix-blend-mode:multiply}
+.dark .fx-glow,.svc .fx-glow{mix-blend-mode:screen;background:radial-gradient(circle 260px at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%)}
+.has-glow:hover>.fx-glow{opacity:1}
+.fx-tilt .prod,.fx-tilt .certs li{transform-style:preserve-3d;will-change:transform}
+.fx-tilt .prod:hover{z-index:2;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ink) 40%,transparent)}
+.fx-tilt .certs li:hover{box-shadow:0 20px 40px -24px color-mix(in srgb,var(--ink) 40%,transparent)}
+.fx-tilt .slide-media{scale:1.06;translate:calc(var(--px,0) * -26px) calc(var(--py,0) * -18px);transition:translate 1.2s var(--ease)}
+.fx-tilt .slide-copy{translate:calc(var(--px,0) * 10px) calc(var(--py,0) * 8px);transition:translate 1.2s var(--ease)}
+
+/* miknatis */
+.magnet{transition:background .25s,color .25s,border-color .25s,border-radius .35s var(--ease),translate .35s var(--ease)}
+.btn.magnet .arr{transition:transform .3s var(--ease)}
+
+/* koyu bolumlerde devre deseni */
+.fx-circuit{position:relative;isolation:isolate}
+.fx-circuit>.wrap{position:relative;z-index:1}
+.fx-pcb{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fx-pcb.glow{opacity:0;transition:opacity .5s;-webkit-mask-image:radial-gradient(circle 230px at var(--cx,-500px) var(--cy,-500px),#000 0%,transparent 72%);mask-image:radial-gradient(circle 230px at var(--cx,-500px) var(--cy,-500px),#000 0%,transparent 72%)}
+.fx-circuit:hover .fx-pcb.glow{opacity:1}
+
+
+@media (max-width:680px){.fx-top{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .js .about-media .am-main,.js .about-media .am-sub,.js .q-img.reveal{clip-path:none}
+  .js .about-media .am-badge{opacity:1;transform:none}
+}

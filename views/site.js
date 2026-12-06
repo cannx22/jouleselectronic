@@ -325,6 +325,7 @@ function shell(c, main, opts = {}) {
   const title = opts.title ? `${opts.title} — ${site.name || ''}` : (seo.title || site.name);
   const desc = opts.description || seo.description;
   const f = c.footer || {};
+  const fxOn = ['cursor', 'trail', 'tilt', 'magnetic', 'circuit'].filter((k) => !c.effects || c.effects[k] !== false).join(' ');
   const footer = `
   <footer class="footer">
     <div class="wrap">
@@ -364,7 +365,7 @@ ${opts.image ? `<meta property="og:image" content="${esc(opts.image)}">` : ''}
 <link rel="stylesheet" href="/css/site.css?v=${ver('css/site.css')}">
 <style>:root{--primary:${color(t.primary, '#151A4E')};--accent:${color(t.accent, '#FFB000')};--bg:${color(t.background, '#F4F2ED')};--surface:${color(t.surface, '#FFFFFF')};--ink:${color(t.ink, '#0D1033')}}</style>
 </head>
-<body class="${home ? 'is-home' : 'is-sub'}">
+<body class="${home ? 'is-home' : 'is-sub'}" data-fx="${fxOn}">
 <a class="skip" href="#main">İçeriğe geç</a>
 ${site.topbarNote || site.phone ? `
 <div class="topbar">
@@ -392,6 +393,7 @@ ${footer}
   <a class="go" href="${href((c.header && c.header.ctaHref) || '#iletisim')}">${esc((c.header && c.header.ctaLabel) || 'Teklif İsteyin')}${arrow}</a>
 </nav>
 <script src="/js/site.js?v=${ver('js/site.js')}" defer></script>
+<script src="/js/fx.js?v=${ver('js/fx.js')}" defer></script>
 </body>
 </html>`;
 }
