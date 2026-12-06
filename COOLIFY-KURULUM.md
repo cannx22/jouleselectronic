@@ -6,7 +6,7 @@ Kurulum yaklaşık 10 dakika sürer.
 ## Başlamadan önce
 
 - Coolify'a giriş yapabiliyor olmalısınız.
-- Site için bir alan adı (örn. `joules.com.tr`) ya da geçici olarak Coolify'ın verdiği `sslip.io` adresi.
+- Alan adı gerekmez: site Coolify'ın otomatik verdiği `sslip.io` adresinde yayınlanır.
 - Depo **özel (private)** ise Coolify'a GitHub erişimi verilmiş olmalı (aşağıda 2. adım).
 
 > **Önemli:** Site; panelden yapılan değişiklikleri, yüklenen görselleri ve gelen mesajları diske yazar.
@@ -41,13 +41,16 @@ Uygulamanın **Configuration → General** sayfasında:
 | Alan | Değer |
 |---|---|
 | Name | `joules-elektronik` |
-| Domains | `https://joules.com.tr,https://www.joules.com.tr` (alan adınız yoksa Coolify'ın önerdiği adres kalabilir) |
+| Domains | Coolify'ın otomatik verdiği adres (örn. `http://xxxxxxxx.193.33.29.193.sslip.io`) |
 | Ports Exposes | `3080` |
 
-**Save** deyin.
+**Domains** alanındaki adresin başındaki `http://` kısmını **`https://`** yapın; Coolify bu adres için
+HTTPS sertifikasını otomatik alır. Ek bir DNS ayarı gerekmez (`sslip.io` adresleri sunucu IP'sine kendiliğinden
+yönlenir). **Save** deyin.
 
-> Alan adı kullanacaksanız alan adınızın DNS'inde bir **A kaydı** açıp Coolify sunucusunun IP adresine
-> yönlendirin (`@` ve `www` için). HTTPS sertifikasını Coolify otomatik alır.
+> İleride kendi alan adınıza (örn. `joules.com.tr`) geçmek isterseniz: alan adının DNS'inde `@` ve `www` için
+> Coolify sunucusunun IP adresine bir **A kaydı** açın, sonra **Domains** alanına
+> `https://joules.com.tr,https://www.joules.com.tr` yazıp **Save** ve **Redeploy** yapın.
 
 ## 4. Kalıcı disk (zorunlu)
 
@@ -89,8 +92,9 @@ Bu klasörde şunlar saklanır:
    İlk kurulum: admin paneli kullanıcı adı "admin" (şifre ADMIN_PASSWORD değişkeninden)
    Joules Elektronik  →  http://localhost:3080
    ```
-3. Sitenizi açın: `https://alanadiniz`
-4. Panele girin: `https://alanadiniz/admin`
+3. Sitenizi açın: **Domains** alanındaki adres (örn. `https://xxxxxxxx.193.33.29.193.sslip.io`).
+   Coolify'da uygulama sayfasının üstündeki **Links** düğmesinden de açabilirsiniz.
+4. Panele girin: aynı adresin sonuna `/admin` ekleyin.
 
 ## 7. İlk kontroller
 
@@ -131,6 +135,6 @@ Panelin içeriğini tek dosya olarak saklamak için `/app/storage/data/content.j
 | Panelde yapılan değişiklikler deploy sonrası kayboluyor | Kalıcı disk eklenmemiş ya da yolu yanlış. Destination Path tam olarak `/app/storage` olmalı. |
 | Logda `EACCES: permission denied` | Disk **Bind Mount** olarak eklenmişse sunucuda klasöre izin verin: `chown -R 1000:1000 <klasör>`. Ya da **Volume Mount** kullanın. |
 | Site açılmıyor, "Bad Gateway" / "no available server" | **Ports Exposes** değeri `3080` olmalı. Logda `Joules Elektronik → http://localhost:3080` satırı görünüyor mu, bakın. |
-| HTTPS sertifikası alınamıyor | DNS A kaydının Coolify sunucusunun IP'sini gösterdiğinden ve yayıldığından emin olun (birkaç dakika–saat sürebilir). |
+| HTTPS sertifikası alınamıyor / tarayıcı "güvenli değil" diyor | Domains alanının `https://` ile başladığından emin olun, Save + Redeploy yapın. Sertifika ilk açılışta 1–2 dakika sürebilir. Kendi alan adınızı kullanıyorsanız DNS A kaydının sunucu IP'sini gösterdiğini kontrol edin. |
 | Admin şifresini unuttum | Coolify'da **Terminal** sekmesinden `rm /app/storage/data/auth.json` çalıştırıp **Restart** yapın; şifre `ADMIN_PASSWORD` değerine döner. |
 | Büyük video yüklenmiyor | Video sınırı 60 MB'tır. Videoyu 1080p, 10–20 saniye ve sessiz olacak şekilde sıkıştırın. |
