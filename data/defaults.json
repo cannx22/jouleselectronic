@@ -1,0 +1,490 @@
+{
+  "theme": {
+    "primary": "#151A4E",
+    "accent": "#FFB000",
+    "background": "#F4F2ED",
+    "surface": "#FFFFFF",
+    "ink": "#0D1033"
+  },
+  "site": {
+    "name": "Joules Elektronik",
+    "logo": "/uploads/logo.png",
+    "logoLight": "/uploads/logo-light.png",
+    "favicon": "/uploads/favicon.png",
+    "phone": "+90 (216) 000 00 00",
+    "email": "info@joules.com.tr",
+    "salesEmail": "satis@joules.com.tr",
+    "address": "Yukarı Dudullu Mah. Organize Sanayi Bölgesi, Ümraniye / İstanbul",
+    "hours": "Hafta içi 08:30 – 18:00",
+    "mapEmbed": "https://www.google.com/maps?q=Dudullu+Organize+Sanayi+B%C3%B6lgesi+%C4%B0stanbul&output=embed",
+    "topbarNote": "Komponent tedariki · PCB üretimi · Dizgi — anahtar teslim elektronik üretim"
+  },
+  "seo": {
+    "title": "Joules Elektronik — Komponent, PCB Üretimi ve Kart Dizgi",
+    "description": "Joules Elektronik; orijinal komponent tedariki, PCB üretimi, numune kart ve SMT/THT dizgi hizmetlerini tek noktadan, anahtar teslim sunar.",
+    "keywords": "pcb üretimi, pcb dizgi, smt dizgi, numune pcb, elektronik komponent, anahtar teslim elektronik üretim, BOM, İstanbul"
+  },
+  "nav": [
+    {
+      "label": "Kurumsal",
+      "href": "#kurumsal"
+    },
+    {
+      "label": "Çözümler",
+      "href": "#cozumler"
+    },
+    {
+      "label": "Sektörler",
+      "href": "#sektorler"
+    },
+    {
+      "label": "Kalite",
+      "href": "#kalite"
+    },
+    {
+      "label": "Haberler",
+      "href": "#haberler"
+    },
+    {
+      "label": "İletişim",
+      "href": "#iletisim"
+    }
+  ],
+  "header": {
+    "ctaLabel": "Teklif Alın",
+    "ctaHref": "#iletisim"
+  },
+  "hero": {
+    "visible": true,
+    "interval": 7,
+    "slides": [
+      {
+        "media": "image",
+        "image": "/uploads/pcb-dark.jpg",
+        "video": "",
+        "focus": "",
+        "eyebrow": "Anahtar teslim elektronik üretim",
+        "title": "Elektronik kartınız",
+        "titleAccent": "tek adreste.",
+        "text": "Komponent tedarikinden PCB üretimine, dizgiden teste kadar tüm süreci tek bir ekip yönetir. Siz tasarımınıza odaklanın.",
+        "primaryLabel": "Teklif Alın",
+        "primaryHref": "#iletisim",
+        "secondaryLabel": "Çözümlerimiz",
+        "secondaryHref": "#cozumler"
+      },
+      {
+        "media": "image",
+        "image": "/uploads/pcb-green.jpg",
+        "video": "",
+        "focus": "",
+        "eyebrow": "PCB üretimi",
+        "title": "Hızlı termin,",
+        "titleAccent": "hassas üretim.",
+        "text": "Tek ve çok katmanlı kartlarda IPC sınıflarına uygun üretim; acil projeler için ekspres termin seçenekleri.",
+        "primaryLabel": "Gerber Dosyanızı Gönderin",
+        "primaryHref": "#iletisim",
+        "secondaryLabel": "",
+        "secondaryHref": ""
+      },
+      {
+        "media": "image",
+        "image": "/uploads/components.jpg",
+        "video": "",
+        "focus": "",
+        "eyebrow": "Komponent tedariki",
+        "title": "Orijinal parça,",
+        "titleAccent": "izlenebilir tedarik.",
+        "text": "Üretici ve yetkili kanallardan gelen, test ve muayeneden geçmiş komponentler; her sevkiyatta lot ve date code bilgisi.",
+        "primaryLabel": "BOM Listenizi Gönderin",
+        "primaryHref": "#iletisim",
+        "secondaryLabel": "Üreticiler",
+        "secondaryHref": "#ureticiler"
+      }
+    ]
+  },
+  "stats": {
+    "visible": true,
+    "items": [
+      {
+        "value": "120",
+        "suffix": "+",
+        "label": "Çalışılan üretici markası"
+      },
+      {
+        "value": "48.000",
+        "suffix": "+",
+        "label": "Tedarik edilebilir parça numarası"
+      },
+      {
+        "value": "24",
+        "suffix": "sa",
+        "label": "Stoklu komponentlerde sevkiyat"
+      },
+      {
+        "value": "10",
+        "suffix": "",
+        "label": "Hizmet verilen sektör"
+      }
+    ]
+  },
+  "about": {
+    "visible": true,
+    "label": "Kurumsal",
+    "title": "Fikirden seri üretime, elektronik kartınızın çözüm ortağı.",
+    "text": "Joules Elektronik, elektronik ürün geliştiren firmaların kart üretimini baştan sona üstlenmek için kuruldu. Komponent tedariki, PCB üretimi ve dizgiyi ayrı ayrı tedarikçilerle yürütmek yerine tek bir ekiple, tek bir sorumlulukla yönetiyoruz.\n\nPrototip, Ar-Ge ve seri üretim projelerinde mühendis kökenli ekibimiz BOM listenizi inceler, üretilebilirlik kontrolünü yapar ve kartlarınızı test edilmiş olarak teslim eder.",
+    "image": "/uploads/lab.jpg",
+    "image2": "/uploads/components.jpg",
+    "badgeValue": "2026",
+    "badgeLabel": "Kuruluş",
+    "bullets": [
+      {
+        "text": "Komponent, PCB ve dizgi için tek muhatap"
+      },
+      {
+        "text": "Prototipten seri üretime aynı ekip"
+      },
+      {
+        "text": "IPC standartlarına uygun üretim ve muayene"
+      },
+      {
+        "text": "Orijinal ve izlenebilir komponent tedariki"
+      }
+    ]
+  },
+  "products": {
+    "visible": true,
+    "label": "Çözümler",
+    "title": "Elektronik kart üretiminin her adımı, tek çatı altında.",
+    "text": "İhtiyacınız tek bir parça da olsa, kutusuna girmeye hazır bir kart da olsa doğru çözümü birlikte planlıyoruz.",
+    "items": [
+      {
+        "code": "CMP",
+        "title": "Komponent Tedariki",
+        "text": "Geniş üretici ağımızdan aktif, pasif ve elektromekanik komponentler; bulunması zor ve üretimi durmuş (EOL) parçalarda muadil çözümler.",
+        "image": "/uploads/components.jpg",
+        "tags": "Yarı iletken, Pasif, Konnektör, EOL"
+      },
+      {
+        "code": "PCB",
+        "title": "PCB Üretimi",
+        "text": "Tek, çift ve çok katmanlı FR4, alüminyum ve esnek kartlar. IPC Class 2 ve 3 gereksinimlerine uygun üretim, ekspres termin seçenekleri.",
+        "image": "/uploads/pcb-green.jpg",
+        "tags": "Çok katmanlı, Alüminyum, Flex, IPC"
+      },
+      {
+        "code": "PRT",
+        "title": "Numune / Prototip PCB",
+        "text": "Tasarımınızı seri üretimden önce doğrulayın. Az adetli numune kartlar hızlıca üretilir; üretilebilirlik (DFM) notlarımızla birlikte teslim edilir.",
+        "image": "/uploads/design.jpg",
+        "tags": "Numune, DFM, Hızlı termin"
+      },
+      {
+        "code": "SMT",
+        "title": "PCB Dizgi (SMT & THT)",
+        "text": "Yüzey montaj ve delikli montaj dizgi, AOI ve görsel muayene. Malzemeyi biz temin edelim ya da sizin malzemenizle dizgi yapalım.",
+        "image": "/uploads/board-connector.jpg",
+        "tags": "SMT, THT, AOI, Anahtar teslim"
+      }
+    ]
+  },
+  "services": {
+    "visible": true,
+    "label": "Neden Joules",
+    "title": "Kart üretmekten fazlası: projenizi birlikte yönetiyoruz.",
+    "text": "Her projenin riski farklıdır. Ekibimiz dosyalarınızı inceler, kritik noktaları işaretler ve size uygulanabilir bir üretim planı sunar.",
+    "items": [
+      {
+        "icon": "layers",
+        "title": "BOM Analizi",
+        "text": "Malzeme listenizi stok, termin, yaşam döngüsü ve fiyat açısından inceleyip riskli kalemleri raporluyoruz."
+      },
+      {
+        "icon": "search",
+        "title": "DFM Kontrolü",
+        "text": "Gerber ve dizgi dosyalarınızı üretime girmeden kontrol eder, maliyet ve hata riskini düşüren önerilerde bulunuruz."
+      },
+      {
+        "icon": "swap",
+        "title": "Muadil Parça",
+        "text": "Bulunamayan veya EOL olan parçalar için pin ve parametre uyumlu muadilleri teknik ekibimizle doğruluyoruz."
+      },
+      {
+        "icon": "shield",
+        "title": "Test & Muayene",
+        "text": "Görsel muayene, AOI ve gerektiğinde fonksiyon testi ile kartlarınız kontrol edilmiş olarak teslim edilir."
+      },
+      {
+        "icon": "box",
+        "title": "Stok & Konsinye",
+        "text": "Seri üretim projeleriniz için malzeme stoklar, ihtiyaç takviminize göre parçalı sevkiyat yaparız."
+      },
+      {
+        "icon": "chip",
+        "title": "Mühendislik Desteği",
+        "text": "Parça seçiminden numune sürecine kadar uygulama mühendislerimiz her adımda yanınızda."
+      }
+    ]
+  },
+  "sectors": {
+    "visible": true,
+    "label": "Sektörler",
+    "title": "Farklı sektörlerin farklı standartlarını biliyoruz.",
+    "items": [
+      {
+        "title": "Medikal Cihazlar",
+        "text": "Yüksek güvenilirlik ve izlenebilirlik"
+      },
+      {
+        "title": "Otomotiv",
+        "text": "AEC-Q onaylı komponentler, titiz süreç kontrolü"
+      },
+      {
+        "title": "Savunma & Havacılık",
+        "text": "IPC Class 3 ve uzun ömürlü tedarik"
+      },
+      {
+        "title": "Yenilenebilir Enerji & Depolama",
+        "text": "İnvertör, MPPT ve güç kartları"
+      },
+      {
+        "title": "EV Şarj Sistemleri",
+        "text": "Güç elektroniği ve haberleşme kartları"
+      },
+      {
+        "title": "Batarya Sistemleri",
+        "text": "BMS ve koruma devreleri"
+      },
+      {
+        "title": "Tüketici Elektroniği",
+        "text": "Yüksek hacim, rekabetçi maliyet"
+      },
+      {
+        "title": "RF & Haberleşme",
+        "text": "Kontrollü empedans ve RF kartlar"
+      },
+      {
+        "title": "Aydınlatma",
+        "text": "LED sürücü ve alüminyum PCB"
+      },
+      {
+        "title": "Endüstriyel Elektronik",
+        "text": "PLC, sürücü ve kontrol kartları"
+      }
+    ]
+  },
+  "brands": {
+    "visible": true,
+    "label": "Üreticiler",
+    "title": "Dünyanın önde gelen üreticileriyle çalışıyoruz.",
+    "text": "Aşağıdaki markaların ürünlerini orijinal kaynağından tedarik edebiliyoruz. Listede olmayan üreticiler için bize ulaşın.",
+    "items": [
+      {
+        "name": "STMicroelectronics",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Texas Instruments",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Microchip",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "NXP",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Infineon",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Murata",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Vishay",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Würth Elektronik",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "onsemi",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Analog Devices",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "TDK",
+        "logo": "",
+        "url": ""
+      },
+      {
+        "name": "Molex",
+        "logo": "",
+        "url": ""
+      }
+    ]
+  },
+  "process": {
+    "visible": true,
+    "label": "Çalışma Şekli",
+    "title": "Dosyanızdan teslimata dört adım.",
+    "items": [
+      {
+        "title": "Teklif",
+        "text": "Gerber, BOM ve dizgi dosyalarınızı iletin; fiyat ve termini net olarak sunalım."
+      },
+      {
+        "title": "Kontrol",
+        "text": "DFM ve BOM kontrolüyle olası sorunları üretimden önce birlikte çözelim."
+      },
+      {
+        "title": "Üretim",
+        "text": "PCB üretimi, komponent temini ve dizgi planlanan takvimle ilerler."
+      },
+      {
+        "title": "Teslimat",
+        "text": "Muayene ve testten geçen kartlar ESD korumalı paketlemeyle sevk edilir."
+      }
+    ]
+  },
+  "quality": {
+    "visible": true,
+    "label": "Kalite",
+    "title": "Güven, izlenebilirlikle başlar.",
+    "text": "Komponent kabulünden dizgiye, muayeneden sevkiyata kadar her adım kayıt altındadır. Kritik ve eski date code parçalar görsel muayene, lehimlenebilirlik ve gerektiğinde X-ray kontrolünden geçer.",
+    "image": "/uploads/board-vertical.jpg",
+    "items": [
+      {
+        "title": "ISO 9001:2015",
+        "text": "Kalite Yönetim Sistemi"
+      },
+      {
+        "title": "IPC-A-610",
+        "text": "Elektronik montaj kabul kriterleri"
+      },
+      {
+        "title": "IPC Class 2 / 3",
+        "text": "PCB üretim sınıfları"
+      },
+      {
+        "title": "ANSI/ESD S20.20",
+        "text": "ESD kontrol programı"
+      },
+      {
+        "title": "IPC/J-STD-033",
+        "text": "Nem hassasiyetli komponent yönetimi"
+      },
+      {
+        "title": "RoHS & REACH",
+        "text": "Çevresel uyumluluk"
+      }
+    ]
+  },
+  "cta": {
+    "visible": true,
+    "title": "Bulamadığınız bir parça mı var?",
+    "text": "Parça numarasını gönderin; stok, termin ve muadil seçeneklerini aynı gün size iletelim.",
+    "buttonLabel": "Parça Sorgula",
+    "buttonHref": "#iletisim"
+  },
+  "contact": {
+    "visible": true,
+    "label": "İletişim",
+    "title": "Projenizi konuşalım.",
+    "text": "PCB üretimi, dizgi ve komponent teklifleriniz için formu doldurun ya da doğrudan bize ulaşın. Gerber ve BOM dosyalarınızı e-posta ile de iletebilirsiniz. Mesai saatleri içinde en geç 2 saat içinde dönüş yapıyoruz.",
+    "subjects": [
+      {
+        "text": "PCB üretimi"
+      },
+      {
+        "text": "PCB dizgi"
+      },
+      {
+        "text": "Komponent / BOM"
+      },
+      {
+        "text": "Numune PCB"
+      },
+      {
+        "text": "Diğer"
+      }
+    ],
+    "successMessage": "Mesajınız bize ulaştı. Ekibimiz en kısa sürede sizinle iletişime geçecek."
+  },
+  "footer": {
+    "text": "Komponent tedariki, PCB üretimi ve dizgi hizmetleriyle elektronik kartınızı fikirden seri üretime taşıyoruz.",
+    "copyright": "© 2026 Joules Elektronik San. ve Tic. Ltd. Şti. Tüm hakları saklıdır.",
+    "social": [
+      {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/"
+      },
+      {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/"
+      },
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/"
+      }
+    ],
+    "legal": [
+      {
+        "label": "KVKK Aydınlatma Metni",
+        "href": "#"
+      },
+      {
+        "label": "Çerez Politikası",
+        "href": "#"
+      }
+    ]
+  },
+  "news": {
+    "visible": true,
+    "label": "Haberler",
+    "title": "Sektörden notlar ve teknik yazılar.",
+    "text": "",
+    "items": [
+      {
+        "slug": "dizgiye-gondermeden-once-bom-kontrolu",
+        "date": "2026-11-28",
+        "title": "Dizgiye göndermeden önce BOM listenizi kontrol edin",
+        "image": "/uploads/components.jpg",
+        "summary": "Eksik üretici kodu, belirsiz kılıf bilgisi ve EOL parçalar dizgi takvimini haftalarca geciktirebilir. Beş dakikalık bir kontrol listesiyle bu riskleri baştan azaltın.",
+        "body": "Dizgi sürecinde yaşanan gecikmelerin önemli bir kısmı üretim hattında değil, malzeme listesinde başlar. Üretici parça numarası yazılmamış bir kalem, kılıf (package) bilgisi eksik bir direnç ya da üretimi durmuş bir entegre; tedarik ve dizgi takviminin tamamını etkiler.\n\nBOM listenizi göndermeden önce şunları kontrol edin:\n• Her kalem için üretici adı ve tam üretici parça numarası\n• Kılıf ve tolerans bilgisi (özellikle pasif komponentlerde)\n• Referans tanımlayıcıların (R1, C5…) dizgi dosyasıyla birebir uyumu\n• Kullanılmayan (DNP) kalemlerin açıkça işaretlenmesi\n• Kritik parçalar için kabul edilebilir muadil bilgisi\n\nEkibimiz gönderdiğiniz listeyi stok, termin ve yaşam döngüsü açısından inceleyip riskli kalemleri raporlar. Böylece sürprizlerle üretim sırasında değil, teklif aşamasında karşılaşırsınız."
+      },
+      {
+        "slug": "ipc-class-2-mi-class-3-mu",
+        "date": "2026-11-14",
+        "title": "IPC Class 2 mi, Class 3 mü? Doğru sınıfı seçmek",
+        "image": "/uploads/pcb-green.jpg",
+        "summary": "Üretim sınıfı; maliyeti, termini ve kartın sahadaki ömrünü doğrudan etkiler. Hangi projede hangi sınıfın gerektiğini özetledik.",
+        "body": "IPC standartları elektronik kartları kullanım amacına göre üç sınıfa ayırır. Class 1 genel tüketici ürünleri, Class 2 kesintisiz çalışması beklenen ama kritik olmayan ürünler, Class 3 ise arızanın kabul edilemediği yüksek güvenilirlikli ürünler içindir.\n\nEndüstriyel kontrol kartları, enerji ve şarj sistemleri çoğunlukla Class 2 ile güvenle üretilir. Medikal cihazlar, savunma ve havacılık projeleri ise genellikle Class 3 gerektirir. Class 3; daha sıkı delik kaplama, halka genişliği ve muayene kriterleri anlamına gelir, bu da maliyet ve termine yansır.\n\nProjeniz için hangi sınıfın uygun olduğundan emin değilseniz, dosyalarınızı teklif aşamasında birlikte değerlendirelim."
+      },
+      {
+        "slug": "numune-kartta-dfm-neden-onemli",
+        "date": "2026-10-30",
+        "title": "Numune kartta DFM kontrolü neden önemli?",
+        "image": "/uploads/design.jpg",
+        "summary": "Numunede çalışan bir kart, seri üretimde aynı verimle üretilmeyebilir. Üretilebilirlik kontrolünü erken yapmanın avantajları.",
+        "body": "Numune aşamasında elle düzeltilebilen pek çok sorun, seri üretimde hat duruşuna ve fireye dönüşür. Çok yakın yerleştirilmiş komponentler, yetersiz pad boyutları ya da fiducial eksikliği dizgi makinesinde ciddi verim kaybı yaratır.\n\nDFM (üretilebilirlik) kontrolü bu riskleri tasarım hâlâ kolayca değiştirilebilirken ortaya çıkarır. Numune kartlarınızı ürettiğimizde, seri üretime geçmeden önce düzeltmenizi önerdiğimiz noktaları bir rapor hâlinde paylaşıyoruz.\n\nSonuç: daha az revizyon, daha kısa seri üretim termini ve daha düşük birim maliyet."
+      }
+    ]
+  }
+}

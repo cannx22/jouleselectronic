@@ -1,0 +1,7 @@
+node_modules
+.git
+storage
+data/content.json
+data/auth.json
+data/messages.json
+*.tmp

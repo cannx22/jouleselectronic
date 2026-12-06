@@ -1,0 +1,18 @@
+{
+  "name": "joules-elektronik",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Joules Elektronik kurumsal web sitesi ve yönetim paneli",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^2.5.0"
+  }
+}

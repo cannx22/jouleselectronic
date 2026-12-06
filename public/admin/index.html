@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yönetim Paneli — Joules Elektronik</title>
+<link rel="icon" href="/uploads/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css?v=2">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="login" hidden>
+  <div class="login-art" aria-hidden="true">
+    <img src="/uploads/logo-light.png" alt="" class="login-logo">
+    <div class="login-copy">
+      <p class="mono">YÖNETİM PANELİ</p>
+      <h1>Sitenizdeki her içerik, tek bir yerden.</h1>
+    </div>
+    <div class="login-grid"></div>
+  </div>
+  <form class="login-form" id="loginForm">
+    <img src="/uploads/logo.png" alt="Joules Elektronik" class="login-logo-dark">
+    <h2>Giriş yapın</h2>
+    <p class="muted">Devam etmek için yönetici bilgilerinizi girin.</p>
+    <label class="f"><span>Kullanıcı adı</span><input name="username" autocomplete="username" required></label>
+    <label class="f"><span>Şifre</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="login-err" id="loginErr" role="alert"></p>
+    <button class="b b-primary b-lg" type="submit">Giriş yap</button>
+    <a href="/" class="back">← Siteye dön</a>
+  </form>
+</section>
+
+<!-- APP -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="side-brand" href="/" target="_blank" title="Siteyi aç"><img src="/uploads/logo-light.png" alt="Joules Elektronik"></a>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <span class="who" id="who"></span>
+      <button class="link" id="logout">Çıkış</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menü">☰</button>
+      <div class="bar-title">
+        <p class="crumb" id="crumb"></p>
+        <h1 id="pageTitle"></h1>
+      </div>
+      <div class="bar-actions">
+        <span class="dirty" id="dirty" hidden><i></i>Kaydedilmemiş değişiklikler</span>
+        <button class="b b-ghost" id="togglePreview" title="Canlı önizleme"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Önizleme</span></button>
+        <a class="b b-ghost" href="/" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span>Siteyi aç</span></a>
+        <button class="b b-primary" id="saveBtn" disabled>Kaydet <kbd>Ctrl S</kbd></button>
+      </div>
+    </header>
+
+    <div class="work">
+      <div class="content" id="content"></div>
+      <aside class="preview" id="preview" hidden>
+        <div class="pv-bar">
+          <div class="seg" id="device">
+            <button data-d="desktop" class="on">Masaüstü</button>
+            <button data-d="mobile">Mobil</button>
+          </div>
+          <span class="pv-note">Kaydetmeden önce değişiklikleri burada görün</span>
+        </div>
+        <div class="pv-stage" id="pvStage"><iframe id="pvFrame" title="Önizleme"></iframe></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- media picker -->
+<dialog class="modal" id="mediaModal">
+  <div class="modal-head">
+    <h3>Medya kütüphanesi</h3>
+    <label class="b b-primary b-sm">Yeni yükle<input type="file" accept="image/*" hidden id="modalUpload"></label>
+    <button class="icon-btn" data-close aria-label="Kapat">✕</button>
+  </div>
+  <div class="media-grid pick" id="modalGrid"></div>
+</dialog>
+
+<div class="toasts" id="toasts"></div>
+<script src="/admin/admin.js?v=2"></script>
+</body>
+</html>
