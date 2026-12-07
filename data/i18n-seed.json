@@ -1,0 +1,737 @@
+{
+  "site.name": {
+    "tr": "Joules Elektronik",
+    "en": "Joules Elektronik",
+    "zh": "Joules Elektronik"
+  },
+  "site.address": {
+    "tr": "Yukarı Dudullu Mah. Organize Sanayi Bölgesi, Ümraniye / İstanbul",
+    "en": "Yukarı Dudullu Mah. Organize Sanayi Bölgesi, Ümraniye / İstanbul",
+    "zh": "Yukarı Dudullu Mah. Organize Sanayi Bölgesi, Ümraniye / İstanbul"
+  },
+  "site.hours": {
+    "tr": "Hafta içi 08:30 – 18:00",
+    "en": "Mon–Fri 08:30 – 18:00",
+    "zh": "周一至周五 08:30 – 18:00"
+  },
+  "site.topbarNote": {
+    "tr": "Komponent tedariki · PCB üretimi · Dizgi — anahtar teslim elektronik üretim",
+    "en": "Component sourcing · PCB fabrication · PCB assembly — turnkey electronics manufacturing",
+    "zh": "电子元器件供应 · PCB 制造 · PCBA 组装 — 一站式电子制造"
+  },
+  "seo.title": {
+    "tr": "Joules Elektronik — Komponent, PCB Üretimi ve Kart Dizgi",
+    "en": "Joules Elektronik — Components, PCB Fabrication & Assembly",
+    "zh": "Joules Elektronik — 电子元器件、PCB 制造与 PCBA 贴片"
+  },
+  "seo.description": {
+    "tr": "Joules Elektronik; orijinal komponent tedariki, PCB üretimi, numune kart ve SMT/THT dizgi hizmetlerini tek noktadan, anahtar teslim sunar.",
+    "en": "Joules Elektronik offers genuine component sourcing, PCB fabrication, prototype PCBs and SMT/THT assembly as a turnkey service from a single source.",
+    "zh": "Joules Elektronik 提供一站式交钥匙服务：原装电子元器件供应、PCB 制造、PCB 样板及 SMT/THT 贴片组装。"
+  },
+  "seo.keywords": {
+    "tr": "pcb üretimi, pcb dizgi, smt dizgi, numune pcb, elektronik komponent, anahtar teslim elektronik üretim, BOM, İstanbul",
+    "en": "pcb manufacturing, pcb assembly, smt assembly, prototype pcb, electronic components, turnkey electronics manufacturing, BOM, Istanbul",
+    "zh": "PCB制造, PCBA加工, SMT贴片, PCB打样, 电子元器件, 一站式电子制造, BOM配单, 土耳其伊斯坦布尔"
+  },
+  "nav.0.label": {
+    "tr": "Kurumsal",
+    "en": "About",
+    "zh": "关于我们"
+  },
+  "nav.1.label": {
+    "tr": "Çözümler",
+    "en": "Solutions",
+    "zh": "解决方案"
+  },
+  "nav.2.label": {
+    "tr": "Sektörler",
+    "en": "Industries",
+    "zh": "应用行业"
+  },
+  "nav.3.label": {
+    "tr": "Kalite",
+    "en": "Quality",
+    "zh": "质量"
+  },
+  "nav.4.label": {
+    "tr": "Haberler",
+    "en": "News",
+    "zh": "新闻"
+  },
+  "nav.5.label": {
+    "tr": "İletişim",
+    "en": "Contact",
+    "zh": "联系我们"
+  },
+  "header.ctaLabel": {
+    "tr": "Teklif Alın",
+    "en": "Get a Quote",
+    "zh": "获取报价"
+  },
+  "hero.slides.0.eyebrow": {
+    "tr": "Anahtar teslim elektronik üretim",
+    "en": "Turnkey electronics manufacturing",
+    "zh": "一站式电子制造"
+  },
+  "hero.slides.0.title": {
+    "tr": "Elektronik kartınız",
+    "en": "Your electronic board,",
+    "zh": "您的电路板，"
+  },
+  "hero.slides.0.titleAccent": {
+    "tr": "tek adreste.",
+    "en": "from a single source.",
+    "zh": "一站交付。"
+  },
+  "hero.slides.0.text": {
+    "tr": "Komponent tedarikinden PCB üretimine, dizgiden teste kadar tüm süreci tek bir ekip yönetir. Siz tasarımınıza odaklanın.",
+    "en": "One team manages the entire process, from component sourcing and PCB fabrication to assembly and testing. You focus on your design.",
+    "zh": "从元器件采购、PCB 制造到贴片组装和测试，全流程由同一团队负责。您只需专注于设计。"
+  },
+  "hero.slides.0.primaryLabel": {
+    "tr": "Teklif Alın",
+    "en": "Get a Quote",
+    "zh": "获取报价"
+  },
+  "hero.slides.0.secondaryLabel": {
+    "tr": "Çözümlerimiz",
+    "en": "Our Solutions",
+    "zh": "我们的方案"
+  },
+  "hero.slides.1.eyebrow": {
+    "tr": "PCB üretimi",
+    "en": "PCB fabrication",
+    "zh": "PCB 制造"
+  },
+  "hero.slides.1.title": {
+    "tr": "Hızlı termin,",
+    "en": "Short lead times,",
+    "zh": "交期快，"
+  },
+  "hero.slides.1.titleAccent": {
+    "tr": "hassas üretim.",
+    "en": "precise fabrication.",
+    "zh": "工艺精。"
+  },
+  "hero.slides.1.text": {
+    "tr": "Tek ve çok katmanlı kartlarda IPC sınıflarına uygun üretim; acil projeler için ekspres termin seçenekleri.",
+    "en": "Single-layer and multilayer boards built to IPC classes, with express lead-time options for urgent projects.",
+    "zh": "单层及多层板按 IPC 等级生产；紧急项目可选加急交期。"
+  },
+  "hero.slides.1.primaryLabel": {
+    "tr": "Gerber Dosyanızı Gönderin",
+    "en": "Send Your Gerber Files",
+    "zh": "发送 Gerber 文件"
+  },
+  "hero.slides.2.eyebrow": {
+    "tr": "Komponent tedariki",
+    "en": "Component sourcing",
+    "zh": "电子元器件供应"
+  },
+  "hero.slides.2.title": {
+    "tr": "Orijinal parça,",
+    "en": "Genuine parts,",
+    "zh": "原装正品，"
+  },
+  "hero.slides.2.titleAccent": {
+    "tr": "izlenebilir tedarik.",
+    "en": "traceable supply.",
+    "zh": "来源可追溯。"
+  },
+  "hero.slides.2.text": {
+    "tr": "Üretici ve yetkili kanallardan gelen, test ve muayeneden geçmiş komponentler; her sevkiyatta lot ve date code bilgisi.",
+    "en": "Components from manufacturers and authorized channels, tested and inspected, with lot and date code information on every shipment.",
+    "zh": "元器件来自原厂及授权渠道，均经过测试与检验；每批发货均附批次号和 date code 信息。"
+  },
+  "hero.slides.2.primaryLabel": {
+    "tr": "BOM Listenizi Gönderin",
+    "en": "Send Your BOM",
+    "zh": "发送 BOM 清单"
+  },
+  "hero.slides.2.secondaryLabel": {
+    "tr": "Üreticiler",
+    "en": "Manufacturers",
+    "zh": "合作原厂"
+  },
+  "stats.items.0.suffix": {
+    "tr": "+",
+    "en": "+",
+    "zh": "+"
+  },
+  "stats.items.0.label": {
+    "tr": "Çalışılan üretici markası",
+    "en": "Manufacturer brands we work with",
+    "zh": "合作原厂品牌"
+  },
+  "stats.items.1.suffix": {
+    "tr": "+",
+    "en": "+",
+    "zh": "+"
+  },
+  "stats.items.1.label": {
+    "tr": "Tedarik edilebilir parça numarası",
+    "en": "Part numbers available to source",
+    "zh": "可供应料号"
+  },
+  "stats.items.2.suffix": {
+    "tr": "sa",
+    "en": "h",
+    "zh": "小时"
+  },
+  "stats.items.2.label": {
+    "tr": "Stoklu komponentlerde sevkiyat",
+    "en": "Shipping on in-stock components",
+    "zh": "现货元器件发货"
+  },
+  "stats.items.3.label": {
+    "tr": "Hizmet verilen sektör",
+    "en": "Industries served",
+    "zh": "服务行业"
+  },
+  "about.label": {
+    "tr": "Kurumsal",
+    "en": "About",
+    "zh": "关于我们"
+  },
+  "about.title": {
+    "tr": "Fikirden seri üretime, elektronik kartınızın çözüm ortağı.",
+    "en": "From concept to volume production, your partner for electronic boards.",
+    "zh": "从构想到量产，您的电路板制造合作伙伴。"
+  },
+  "about.text": {
+    "tr": "Joules Elektronik, elektronik ürün geliştiren firmaların kart üretimini baştan sona üstlenmek için kuruldu. Komponent tedariki, PCB üretimi ve dizgiyi ayrı ayrı tedarikçilerle yürütmek yerine tek bir ekiple, tek bir sorumlulukla yönetiyoruz.\n\nPrototip, Ar-Ge ve seri üretim projelerinde mühendis kökenli ekibimiz BOM listenizi inceler, üretilebilirlik kontrolünü yapar ve kartlarınızı test edilmiş olarak teslim eder.",
+    "en": "Joules Elektronik was founded to take full ownership of board production for companies developing electronic products. Instead of running component sourcing, PCB fabrication and assembly through separate suppliers, we manage everything with one team and single-point responsibility.\n\nOn prototype, R&D and volume production projects, our engineering-led team reviews your BOM, carries out manufacturability checks and delivers your boards fully tested.",
+    "zh": "Joules Elektronik 的创立初衷，是为电子产品开发企业全程承担电路板生产。我们不再让元器件采购、PCB 制造和贴片组装分散于多家供应商，而是由一个团队统一管理、统一负责。\n\n在样板、研发及量产项目中，我们由工程师组成的团队会审核您的 BOM、进行可制造性检查，并交付经过测试的电路板。"
+  },
+  "about.badgeLabel": {
+    "tr": "Kuruluş",
+    "en": "Founded",
+    "zh": "成立于"
+  },
+  "about.bullets.0.text": {
+    "tr": "Komponent, PCB ve dizgi için tek muhatap",
+    "en": "Single point of contact for components, PCBs and assembly",
+    "zh": "元器件、PCB 与贴片组装，一个对接窗口"
+  },
+  "about.bullets.1.text": {
+    "tr": "Prototipten seri üretime aynı ekip",
+    "en": "The same team from prototype to volume production",
+    "zh": "从样板到量产，同一团队跟进"
+  },
+  "about.bullets.2.text": {
+    "tr": "IPC standartlarına uygun üretim ve muayene",
+    "en": "Fabrication and inspection to IPC standards",
+    "zh": "按 IPC 标准生产与检验"
+  },
+  "about.bullets.3.text": {
+    "tr": "Orijinal ve izlenebilir komponent tedariki",
+    "en": "Genuine, traceable component sourcing",
+    "zh": "原装、可追溯的元器件供应"
+  },
+  "products.label": {
+    "tr": "Çözümler",
+    "en": "Solutions",
+    "zh": "解决方案"
+  },
+  "products.title": {
+    "tr": "Elektronik kart üretiminin her adımı, tek çatı altında.",
+    "en": "Every step of board manufacturing, under one roof.",
+    "zh": "电路板制造的每个环节，一站完成。"
+  },
+  "products.text": {
+    "tr": "İhtiyacınız tek bir parça da olsa, kutusuna girmeye hazır bir kart da olsa doğru çözümü birlikte planlıyoruz.",
+    "en": "Whether you need a single part or a board ready to go into its enclosure, we plan the right solution together.",
+    "zh": "无论您需要的是单颗物料，还是可直接装入外壳的成品板，我们都会与您共同规划合适的方案。"
+  },
+  "products.items.0.title": {
+    "tr": "Komponent Tedariki",
+    "en": "Component Sourcing",
+    "zh": "电子元器件供应"
+  },
+  "products.items.0.text": {
+    "tr": "Geniş üretici ağımızdan aktif, pasif ve elektromekanik komponentler; bulunması zor ve üretimi durmuş (EOL) parçalarda muadil çözümler.",
+    "en": "Active, passive and electromechanical components from our broad manufacturer network, plus alternative solutions for hard-to-find and end-of-life (EOL) parts.",
+    "zh": "依托广泛的原厂网络，供应主动、被动及机电元器件；针对难寻料和停产（EOL）物料提供替代料方案。"
+  },
+  "products.items.0.tags": {
+    "tr": "Yarı iletken, Pasif, Konnektör, EOL",
+    "en": "Semiconductors, Passives, Connectors, EOL",
+    "zh": "半导体, 被动元件, 连接器, EOL"
+  },
+  "products.items.1.title": {
+    "tr": "PCB Üretimi",
+    "en": "PCB Fabrication",
+    "zh": "PCB 制造"
+  },
+  "products.items.1.text": {
+    "tr": "Tek, çift ve çok katmanlı FR4, alüminyum ve esnek kartlar. IPC Class 2 ve 3 gereksinimlerine uygun üretim, ekspres termin seçenekleri.",
+    "en": "Single-sided, double-sided and multilayer FR4, aluminum and flexible boards. Built to IPC Class 2 and 3 requirements, with express lead-time options.",
+    "zh": "单面、双面及多层 FR4 板、铝基板和柔性板。按 IPC Class 2 和 Class 3 要求生产，可选加急交期。"
+  },
+  "products.items.1.tags": {
+    "tr": "Çok katmanlı, Alüminyum, Flex, IPC",
+    "en": "Multilayer, Aluminum, Flex, IPC",
+    "zh": "多层板, 铝基板, 柔性板, IPC"
+  },
+  "products.items.2.title": {
+    "tr": "Numune / Prototip PCB",
+    "en": "Prototype PCBs",
+    "zh": "PCB 样板"
+  },
+  "products.items.2.text": {
+    "tr": "Tasarımınızı seri üretimden önce doğrulayın. Az adetli numune kartlar hızlıca üretilir; üretilebilirlik (DFM) notlarımızla birlikte teslim edilir.",
+    "en": "Validate your design before volume production. Low-volume prototype boards are built quickly and delivered with our manufacturability (DFM) notes.",
+    "zh": "在量产前验证您的设计。小批量样板快速生产，并随附我们的可制造性（DFM）建议。"
+  },
+  "products.items.2.tags": {
+    "tr": "Numune, DFM, Hızlı termin",
+    "en": "Prototype, DFM, Quick-turn",
+    "zh": "样板, DFM, 快速交期"
+  },
+  "products.items.3.title": {
+    "tr": "PCB Dizgi (SMT & THT)",
+    "en": "PCB Assembly (SMT & THT)",
+    "zh": "PCBA 贴片组装（SMT & THT）"
+  },
+  "products.items.3.text": {
+    "tr": "Yüzey montaj ve delikli montaj dizgi, AOI ve görsel muayene. Malzemeyi biz temin edelim ya da sizin malzemenizle dizgi yapalım.",
+    "en": "Surface-mount and through-hole assembly with AOI and visual inspection. We can source the materials, or assemble with your consigned materials.",
+    "zh": "表面贴装与插件组装，配合 AOI 及目检。可由我们代购物料，也可使用您提供的物料加工。"
+  },
+  "products.items.3.tags": {
+    "tr": "SMT, THT, AOI, Anahtar teslim",
+    "en": "SMT, THT, AOI, Turnkey",
+    "zh": "SMT, THT, AOI, 交钥匙"
+  },
+  "services.label": {
+    "tr": "Neden Joules",
+    "en": "Why Joules",
+    "zh": "为什么选择 Joules"
+  },
+  "services.title": {
+    "tr": "Kart üretmekten fazlası: projenizi birlikte yönetiyoruz.",
+    "en": "More than building boards: we manage your project with you.",
+    "zh": "不止于制板：我们与您共同管理项目。"
+  },
+  "services.text": {
+    "tr": "Her projenin riski farklıdır. Ekibimiz dosyalarınızı inceler, kritik noktaları işaretler ve size uygulanabilir bir üretim planı sunar.",
+    "en": "Every project carries different risks. Our team reviews your files, flags critical points and gives you a workable production plan.",
+    "zh": "每个项目的风险各不相同。我们的团队会审核您的文件、标出关键问题，并为您提供切实可行的生产计划。"
+  },
+  "services.items.0.title": {
+    "tr": "BOM Analizi",
+    "en": "BOM Analysis",
+    "zh": "BOM 分析"
+  },
+  "services.items.0.text": {
+    "tr": "Malzeme listenizi stok, termin, yaşam döngüsü ve fiyat açısından inceleyip riskli kalemleri raporluyoruz.",
+    "en": "We review your bill of materials for stock, lead time, lifecycle and price, and report the high-risk line items.",
+    "zh": "从库存、交期、生命周期和价格等方面审核您的物料清单，并报告存在风险的物料。"
+  },
+  "services.items.1.title": {
+    "tr": "DFM Kontrolü",
+    "en": "DFM Review",
+    "zh": "DFM 检查"
+  },
+  "services.items.1.text": {
+    "tr": "Gerber ve dizgi dosyalarınızı üretime girmeden kontrol eder, maliyet ve hata riskini düşüren önerilerde bulunuruz.",
+    "en": "We check your Gerber and assembly files before production and recommend changes that reduce cost and defect risk.",
+    "zh": "在投产前检查您的 Gerber 和贴片文件，并提出降低成本和缺陷风险的改进建议。"
+  },
+  "services.items.2.title": {
+    "tr": "Muadil Parça",
+    "en": "Cross-Reference Parts",
+    "zh": "替代料"
+  },
+  "services.items.2.text": {
+    "tr": "Bulunamayan veya EOL olan parçalar için pin ve parametre uyumlu muadilleri teknik ekibimizle doğruluyoruz.",
+    "en": "For unavailable or EOL parts, our technical team verifies pin- and parameter-compatible alternatives.",
+    "zh": "针对缺货或 EOL 物料，由我们的技术团队验证引脚及参数兼容的替代料。"
+  },
+  "services.items.3.title": {
+    "tr": "Test & Muayene",
+    "en": "Test & Inspection",
+    "zh": "测试与检验"
+  },
+  "services.items.3.text": {
+    "tr": "Görsel muayene, AOI ve gerektiğinde fonksiyon testi ile kartlarınız kontrol edilmiş olarak teslim edilir.",
+    "en": "With visual inspection, AOI and functional testing where required, your boards are delivered fully checked.",
+    "zh": "通过目检、AOI 以及必要时的功能测试，确保交付的电路板均已检验合格。"
+  },
+  "services.items.4.title": {
+    "tr": "Stok & Konsinye",
+    "en": "Stock & Consignment",
+    "zh": "备货与寄售"
+  },
+  "services.items.4.text": {
+    "tr": "Seri üretim projeleriniz için malzeme stoklar, ihtiyaç takviminize göre parçalı sevkiyat yaparız.",
+    "en": "For volume production projects, we hold materials in stock and ship in partial deliveries according to your demand schedule.",
+    "zh": "针对量产项目，我们为您备货，并按您的需求计划分批发货。"
+  },
+  "services.items.5.title": {
+    "tr": "Mühendislik Desteği",
+    "en": "Engineering Support",
+    "zh": "工程支持"
+  },
+  "services.items.5.text": {
+    "tr": "Parça seçiminden numune sürecine kadar uygulama mühendislerimiz her adımda yanınızda.",
+    "en": "From part selection through the prototype phase, our application engineers support you at every step.",
+    "zh": "从选型到样板阶段，我们的应用工程师全程为您提供支持。"
+  },
+  "sectors.label": {
+    "tr": "Sektörler",
+    "en": "Industries",
+    "zh": "应用行业"
+  },
+  "sectors.title": {
+    "tr": "Farklı sektörlerin farklı standartlarını biliyoruz.",
+    "en": "We know the different standards of different industries.",
+    "zh": "我们了解不同行业的不同标准。"
+  },
+  "sectors.items.0.title": {
+    "tr": "Medikal Cihazlar",
+    "en": "Medical Devices",
+    "zh": "医疗设备"
+  },
+  "sectors.items.0.text": {
+    "tr": "Yüksek güvenilirlik ve izlenebilirlik",
+    "en": "High reliability and traceability",
+    "zh": "高可靠性与可追溯性"
+  },
+  "sectors.items.1.title": {
+    "tr": "Otomotiv",
+    "en": "Automotive",
+    "zh": "汽车电子"
+  },
+  "sectors.items.1.text": {
+    "tr": "AEC-Q onaylı komponentler, titiz süreç kontrolü",
+    "en": "AEC-Q qualified components, rigorous process control",
+    "zh": "AEC-Q 认证元器件，严格的过程控制"
+  },
+  "sectors.items.2.title": {
+    "tr": "Savunma & Havacılık",
+    "en": "Defense & Aerospace",
+    "zh": "国防与航空航天"
+  },
+  "sectors.items.2.text": {
+    "tr": "IPC Class 3 ve uzun ömürlü tedarik",
+    "en": "IPC Class 3 and long-term supply",
+    "zh": "IPC Class 3 与长期供货"
+  },
+  "sectors.items.3.title": {
+    "tr": "Yenilenebilir Enerji & Depolama",
+    "en": "Renewable Energy & Storage",
+    "zh": "新能源与储能"
+  },
+  "sectors.items.3.text": {
+    "tr": "İnvertör, MPPT ve güç kartları",
+    "en": "Inverter, MPPT and power boards",
+    "zh": "逆变器、MPPT 及电源板"
+  },
+  "sectors.items.4.title": {
+    "tr": "EV Şarj Sistemleri",
+    "en": "EV Charging Systems",
+    "zh": "电动汽车充电系统"
+  },
+  "sectors.items.4.text": {
+    "tr": "Güç elektroniği ve haberleşme kartları",
+    "en": "Power electronics and communication boards",
+    "zh": "电力电子与通信板"
+  },
+  "sectors.items.5.title": {
+    "tr": "Batarya Sistemleri",
+    "en": "Battery Systems",
+    "zh": "电池系统"
+  },
+  "sectors.items.5.text": {
+    "tr": "BMS ve koruma devreleri",
+    "en": "BMS and protection circuits",
+    "zh": "BMS 及保护电路"
+  },
+  "sectors.items.6.title": {
+    "tr": "Tüketici Elektroniği",
+    "en": "Consumer Electronics",
+    "zh": "消费电子"
+  },
+  "sectors.items.6.text": {
+    "tr": "Yüksek hacim, rekabetçi maliyet",
+    "en": "High volume, competitive cost",
+    "zh": "大批量，成本有竞争力"
+  },
+  "sectors.items.7.title": {
+    "tr": "RF & Haberleşme",
+    "en": "RF & Communications",
+    "zh": "射频与通信"
+  },
+  "sectors.items.7.text": {
+    "tr": "Kontrollü empedans ve RF kartlar",
+    "en": "Controlled impedance and RF boards",
+    "zh": "阻抗控制板与射频板"
+  },
+  "sectors.items.8.title": {
+    "tr": "Aydınlatma",
+    "en": "Lighting",
+    "zh": "照明"
+  },
+  "sectors.items.8.text": {
+    "tr": "LED sürücü ve alüminyum PCB",
+    "en": "LED drivers and aluminum PCBs",
+    "zh": "LED 驱动与铝基板"
+  },
+  "sectors.items.9.title": {
+    "tr": "Endüstriyel Elektronik",
+    "en": "Industrial Electronics",
+    "zh": "工业电子"
+  },
+  "sectors.items.9.text": {
+    "tr": "PLC, sürücü ve kontrol kartları",
+    "en": "PLC, drive and control boards",
+    "zh": "PLC、驱动器及控制板"
+  },
+  "brands.label": {
+    "tr": "Üreticiler",
+    "en": "Manufacturers",
+    "zh": "合作原厂"
+  },
+  "brands.title": {
+    "tr": "Dünyanın önde gelen üreticileriyle çalışıyoruz.",
+    "en": "We work with the world's leading manufacturers.",
+    "zh": "我们与全球领先的原厂合作。"
+  },
+  "brands.text": {
+    "tr": "Aşağıdaki markaların ürünlerini orijinal kaynağından tedarik edebiliyoruz. Listede olmayan üreticiler için bize ulaşın.",
+    "en": "We can source products from the brands below through their original channels. For manufacturers not listed, contact us.",
+    "zh": "以下品牌的产品，我们均可从原始渠道采购。如需未列出的原厂，请与我们联系。"
+  },
+  "process.label": {
+    "tr": "Çalışma Şekli",
+    "en": "How We Work",
+    "zh": "合作流程"
+  },
+  "process.title": {
+    "tr": "Dosyanızdan teslimata dört adım.",
+    "en": "Four steps from your files to delivery.",
+    "zh": "从文件到交付，只需四步。"
+  },
+  "process.items.0.title": {
+    "tr": "Teklif",
+    "en": "Quote",
+    "zh": "报价"
+  },
+  "process.items.0.text": {
+    "tr": "Gerber, BOM ve dizgi dosyalarınızı iletin; fiyat ve termini net olarak sunalım.",
+    "en": "Send your Gerber, BOM and assembly files; we will give you a clear price and lead time.",
+    "zh": "发送您的 Gerber、BOM 和贴片文件，我们将提供明确的价格和交期。"
+  },
+  "process.items.1.title": {
+    "tr": "Kontrol",
+    "en": "Review",
+    "zh": "审核"
+  },
+  "process.items.1.text": {
+    "tr": "DFM ve BOM kontrolüyle olası sorunları üretimden önce birlikte çözelim.",
+    "en": "With DFM and BOM reviews, we resolve potential issues together before production.",
+    "zh": "通过 DFM 和 BOM 审核，在投产前与您共同解决潜在问题。"
+  },
+  "process.items.2.title": {
+    "tr": "Üretim",
+    "en": "Production",
+    "zh": "生产"
+  },
+  "process.items.2.text": {
+    "tr": "PCB üretimi, komponent temini ve dizgi planlanan takvimle ilerler.",
+    "en": "PCB fabrication, component procurement and assembly proceed on the planned schedule.",
+    "zh": "PCB 制造、元器件采购和贴片组装按计划进度推进。"
+  },
+  "process.items.3.title": {
+    "tr": "Teslimat",
+    "en": "Delivery",
+    "zh": "交付"
+  },
+  "process.items.3.text": {
+    "tr": "Muayene ve testten geçen kartlar ESD korumalı paketlemeyle sevk edilir.",
+    "en": "Boards that pass inspection and testing are shipped in ESD-safe packaging.",
+    "zh": "经检验和测试合格的电路板采用防静电（ESD）包装发货。"
+  },
+  "quality.label": {
+    "tr": "Kalite",
+    "en": "Quality",
+    "zh": "质量"
+  },
+  "quality.title": {
+    "tr": "Güven, izlenebilirlikle başlar.",
+    "en": "Trust starts with traceability.",
+    "zh": "信任，始于可追溯。"
+  },
+  "quality.text": {
+    "tr": "Komponent kabulünden dizgiye, muayeneden sevkiyata kadar her adım kayıt altındadır. Kritik ve eski date code parçalar görsel muayene, lehimlenebilirlik ve gerektiğinde X-ray kontrolünden geçer.",
+    "en": "Every step, from component receiving and assembly to inspection and shipping, is recorded. Critical parts and parts with older date codes undergo visual inspection, solderability testing and, where required, X-ray inspection.",
+    "zh": "从元器件来料、贴片组装到检验和发货，每个环节均有记录。关键物料及 date code 较旧的物料须经过目检、可焊性测试，必要时进行 X-ray 检测。"
+  },
+  "quality.items.0.text": {
+    "tr": "Kalite Yönetim Sistemi",
+    "en": "Quality Management System",
+    "zh": "质量管理体系"
+  },
+  "quality.items.1.text": {
+    "tr": "Elektronik montaj kabul kriterleri",
+    "en": "Acceptability of electronic assemblies",
+    "zh": "电子组件可接受性标准"
+  },
+  "quality.items.2.text": {
+    "tr": "PCB üretim sınıfları",
+    "en": "PCB fabrication classes",
+    "zh": "PCB 制造等级"
+  },
+  "quality.items.3.text": {
+    "tr": "ESD kontrol programı",
+    "en": "ESD control program",
+    "zh": "ESD 防静电控制方案"
+  },
+  "quality.items.4.text": {
+    "tr": "Nem hassasiyetli komponent yönetimi",
+    "en": "Moisture-sensitive device handling",
+    "zh": "湿敏元器件管理"
+  },
+  "quality.items.5.text": {
+    "tr": "Çevresel uyumluluk",
+    "en": "Environmental compliance",
+    "zh": "环保合规"
+  },
+  "cta.title": {
+    "tr": "Bulamadığınız bir parça mı var?",
+    "en": "Can't find a part?",
+    "zh": "找不到所需物料？"
+  },
+  "cta.text": {
+    "tr": "Parça numarasını gönderin; stok, termin ve muadil seçeneklerini aynı gün size iletelim.",
+    "en": "Send us the part number and we will get back to you the same day with stock, lead time and alternative options.",
+    "zh": "发送料号给我们，当天即可回复库存、交期及替代料方案。"
+  },
+  "cta.buttonLabel": {
+    "tr": "Parça Sorgula",
+    "en": "Check a Part",
+    "zh": "查询物料"
+  },
+  "contact.label": {
+    "tr": "İletişim",
+    "en": "Contact",
+    "zh": "联系我们"
+  },
+  "contact.title": {
+    "tr": "Projenizi konuşalım.",
+    "en": "Let's talk about your project.",
+    "zh": "聊聊您的项目。"
+  },
+  "contact.text": {
+    "tr": "PCB üretimi, dizgi ve komponent teklifleriniz için formu doldurun ya da doğrudan bize ulaşın. Gerber ve BOM dosyalarınızı e-posta ile de iletebilirsiniz. Mesai saatleri içinde en geç 2 saat içinde dönüş yapıyoruz.",
+    "en": "Fill in the form or contact us directly for PCB fabrication, assembly and component quotes. You can also email us your Gerber and BOM files. During business hours, we respond within 2 hours at the latest.",
+    "zh": "如需 PCB 制造、贴片组装或元器件报价，请填写表单或直接联系我们。您也可以通过电子邮件发送 Gerber 和 BOM 文件。工作时间内，我们最迟 2 小时内回复。"
+  },
+  "contact.subjects.0.text": {
+    "tr": "PCB üretimi",
+    "en": "PCB fabrication",
+    "zh": "PCB 制造"
+  },
+  "contact.subjects.1.text": {
+    "tr": "PCB dizgi",
+    "en": "PCB assembly",
+    "zh": "PCBA 贴片"
+  },
+  "contact.subjects.2.text": {
+    "tr": "Komponent / BOM",
+    "en": "Components / BOM",
+    "zh": "元器件 / BOM"
+  },
+  "contact.subjects.3.text": {
+    "tr": "Numune PCB",
+    "en": "Prototype PCB",
+    "zh": "PCB 样板"
+  },
+  "contact.subjects.4.text": {
+    "tr": "Diğer",
+    "en": "Other",
+    "zh": "其他"
+  },
+  "contact.successMessage": {
+    "tr": "Mesajınız bize ulaştı. Ekibimiz en kısa sürede sizinle iletişime geçecek.",
+    "en": "Your message has been received. Our team will contact you shortly.",
+    "zh": "您的留言已收到，我们的团队将尽快与您联系。"
+  },
+  "footer.text": {
+    "tr": "Komponent tedariki, PCB üretimi ve dizgi hizmetleriyle elektronik kartınızı fikirden seri üretime taşıyoruz.",
+    "en": "With component sourcing, PCB fabrication and assembly services, we take your electronic board from concept to volume production.",
+    "zh": "我们以元器件供应、PCB 制造和贴片组装服务，助您的电路板从构想走向量产。"
+  },
+  "footer.copyright": {
+    "tr": "© 2026 Joules Elektronik A.Ş. Tüm hakları saklıdır.",
+    "en": "© 2026 Joules Elektronik A.Ş. All rights reserved.",
+    "zh": "© 2026 Joules Elektronik A.Ş. 版权所有。"
+  },
+  "footer.legal.0.label": {
+    "tr": "KVKK Aydınlatma Metni",
+    "en": "KVKK Privacy Notice",
+    "zh": "KVKK 个人数据保护告知"
+  },
+  "footer.legal.1.label": {
+    "tr": "Çerez Politikası",
+    "en": "Cookie Policy",
+    "zh": "Cookie 政策"
+  },
+  "news.label": {
+    "tr": "Haberler",
+    "en": "News",
+    "zh": "新闻"
+  },
+  "news.title": {
+    "tr": "Sektörden notlar ve teknik yazılar.",
+    "en": "Industry notes and technical articles.",
+    "zh": "行业动态与技术文章。"
+  },
+  "news.items.0.title": {
+    "tr": "Dizgiye göndermeden önce BOM listenizi kontrol edin",
+    "en": "Check your BOM before sending it to assembly",
+    "zh": "送贴片前，先检查您的 BOM"
+  },
+  "news.items.0.summary": {
+    "tr": "Eksik üretici kodu, belirsiz kılıf bilgisi ve EOL parçalar dizgi takvimini haftalarca geciktirebilir. Beş dakikalık bir kontrol listesiyle bu riskleri baştan azaltın.",
+    "en": "Missing manufacturer part numbers, unclear package information and EOL parts can delay an assembly schedule by weeks. Cut these risks up front with a five-minute checklist.",
+    "zh": "缺少原厂料号、封装信息不明确以及 EOL 物料，都可能让贴片排期延误数周。用一份五分钟的检查清单，从源头降低这些风险。"
+  },
+  "news.items.0.body": {
+    "tr": "Dizgi sürecinde yaşanan gecikmelerin önemli bir kısmı üretim hattında değil, malzeme listesinde başlar. Üretici parça numarası yazılmamış bir kalem, kılıf (package) bilgisi eksik bir direnç ya da üretimi durmuş bir entegre; tedarik ve dizgi takviminin tamamını etkiler.\n\nBOM listenizi göndermeden önce şunları kontrol edin:\n• Her kalem için üretici adı ve tam üretici parça numarası\n• Kılıf ve tolerans bilgisi (özellikle pasif komponentlerde)\n• Referans tanımlayıcıların (R1, C5…) dizgi dosyasıyla birebir uyumu\n• Kullanılmayan (DNP) kalemlerin açıkça işaretlenmesi\n• Kritik parçalar için kabul edilebilir muadil bilgisi\n\nEkibimiz gönderdiğiniz listeyi stok, termin ve yaşam döngüsü açısından inceleyip riskli kalemleri raporlar. Böylece sürprizlerle üretim sırasında değil, teklif aşamasında karşılaşırsınız.",
+    "en": "Much of the delay in PCB assembly starts not on the production line but in the bill of materials. A line item without a manufacturer part number, a resistor with no package information, or an end-of-life IC affects the entire sourcing and assembly schedule.\n\nBefore sending your BOM, check the following:\n• Manufacturer name and full manufacturer part number for every line item\n• Package and tolerance information (especially for passive components)\n• Reference designators (R1, C5…) match the assembly files exactly\n• Do-not-populate (DNP) items are clearly marked\n• Acceptable alternatives are listed for critical parts\n\nOur team reviews the list you send for stock, lead time and lifecycle, and reports the high-risk line items. That way, you encounter surprises at the quotation stage, not during production.",
+    "zh": "贴片过程中的延误，很大一部分并非始于产线，而是始于物料清单。一个未写原厂料号的物料、一颗缺少封装信息的电阻，或一颗已停产的 IC，都会影响整个采购和贴片排期。\n\n发送 BOM 前，请检查以下内容：\n• 每项物料的原厂名称及完整原厂料号\n• 封装与公差信息（尤其是被动元件）\n• 位号（R1、C5…）与贴片文件完全一致\n• 不贴装（DNP）物料已明确标注\n• 关键物料已注明可接受的替代料\n\n我们的团队会从库存、交期和生命周期等方面审核您发送的清单，并报告存在风险的物料。这样，问题会在报价阶段暴露，而不是在生产过程中。"
+  },
+  "news.items.1.title": {
+    "tr": "IPC Class 2 mi, Class 3 mü? Doğru sınıfı seçmek",
+    "en": "IPC Class 2 or Class 3? Choosing the right class",
+    "zh": "IPC Class 2 还是 Class 3？如何选择合适的等级"
+  },
+  "news.items.1.summary": {
+    "tr": "Üretim sınıfı; maliyeti, termini ve kartın sahadaki ömrünü doğrudan etkiler. Hangi projede hangi sınıfın gerektiğini özetledik.",
+    "en": "The production class directly affects cost, lead time and the board's service life in the field. Here is a summary of which class each type of project needs.",
+    "zh": "生产等级直接影响成本、交期以及电路板在现场的使用寿命。本文总结了不同项目所需的等级。"
+  },
+  "news.items.1.body": {
+    "tr": "IPC standartları elektronik kartları kullanım amacına göre üç sınıfa ayırır. Class 1 genel tüketici ürünleri, Class 2 kesintisiz çalışması beklenen ama kritik olmayan ürünler, Class 3 ise arızanın kabul edilemediği yüksek güvenilirlikli ürünler içindir.\n\nEndüstriyel kontrol kartları, enerji ve şarj sistemleri çoğunlukla Class 2 ile güvenle üretilir. Medikal cihazlar, savunma ve havacılık projeleri ise genellikle Class 3 gerektirir. Class 3; daha sıkı delik kaplama, halka genişliği ve muayene kriterleri anlamına gelir, bu da maliyet ve termine yansır.\n\nProjeniz için hangi sınıfın uygun olduğundan emin değilseniz, dosyalarınızı teklif aşamasında birlikte değerlendirelim.",
+    "en": "IPC standards divide electronic boards into three classes according to their intended use. Class 1 covers general consumer products, Class 2 covers products expected to operate continuously but not in critical roles, and Class 3 covers high-reliability products where failure is not acceptable.\n\nIndustrial control boards and energy and charging systems are mostly built reliably to Class 2. Medical devices and defense and aerospace projects usually require Class 3. Class 3 means stricter hole plating, annular ring and inspection criteria, which is reflected in cost and lead time.\n\nIf you are not sure which class suits your project, let's evaluate your files together at the quotation stage.",
+    "zh": "IPC 标准按用途将电子电路板分为三个等级。Class 1 适用于一般消费类产品；Class 2 适用于需要持续工作但非关键用途的产品；Class 3 则适用于不允许发生故障的高可靠性产品。\n\n工业控制板以及能源和充电系统，大多按 Class 2 即可可靠生产。医疗设备、国防和航空航天项目通常要求 Class 3。Class 3 意味着更严格的孔铜、焊环宽度和检验标准，这也会体现在成本和交期上。\n\n如果您不确定项目适合哪个等级，欢迎在报价阶段与我们一起评估您的文件。"
+  },
+  "news.items.2.title": {
+    "tr": "Numune kartta DFM kontrolü neden önemli?",
+    "en": "Why DFM review matters for prototype boards",
+    "zh": "为什么样板阶段要做 DFM 检查？"
+  },
+  "news.items.2.summary": {
+    "tr": "Numunede çalışan bir kart, seri üretimde aynı verimle üretilmeyebilir. Üretilebilirlik kontrolünü erken yapmanın avantajları.",
+    "en": "A board that works as a prototype may not be built with the same yield in volume production. The benefits of reviewing manufacturability early.",
+    "zh": "样板能正常工作的电路板，量产时未必能达到同样的良率。尽早进行可制造性检查有哪些好处？"
+  },
+  "news.items.2.body": {
+    "tr": "Numune aşamasında elle düzeltilebilen pek çok sorun, seri üretimde hat duruşuna ve fireye dönüşür. Çok yakın yerleştirilmiş komponentler, yetersiz pad boyutları ya da fiducial eksikliği dizgi makinesinde ciddi verim kaybı yaratır.\n\nDFM (üretilebilirlik) kontrolü bu riskleri tasarım hâlâ kolayca değiştirilebilirken ortaya çıkarır. Numune kartlarınızı ürettiğimizde, seri üretime geçmeden önce düzeltmenizi önerdiğimiz noktaları bir rapor hâlinde paylaşıyoruz.\n\nSonuç: daha az revizyon, daha kısa seri üretim termini ve daha düşük birim maliyet.",
+    "en": "Many issues that can be fixed by hand at the prototype stage turn into line stoppages and scrap in volume production. Components placed too close together, undersized pads or missing fiducials cause serious yield loss on the pick-and-place machine.\n\nA DFM (design for manufacturability) review exposes these risks while the design can still be changed easily. When we build your prototype boards, we share a report of the points we recommend correcting before moving to volume production.\n\nThe result: fewer revisions, shorter volume production lead times and lower unit cost.",
+    "zh": "许多在样板阶段可以手工修正的问题，到了量产时就会变成停线和报废。元器件间距过小、焊盘尺寸不足或缺少基准点（fiducial），都会在贴片机上造成严重的良率损失。\n\nDFM（可制造性设计）检查能在设计仍易于修改时发现这些风险。我们在生产您的样板时，会以报告形式列出建议您在转入量产前修正的问题点。\n\n结果是：更少的改版、更短的量产交期和更低的单位成本。"
+  }
+}

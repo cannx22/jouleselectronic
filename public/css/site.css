@@ -609,3 +609,22 @@ button,input,textarea{font:inherit;color:inherit}
   .js .about-media .am-main,.js .about-media .am-sub,.js .q-img.reveal{clip-path:none}
   .js .about-media .am-badge{opacity:1;transform:none}
 }
+
+/* ===== dil secici + dile ozel ayarlar ===== */
+.lang-sw{display:flex;align-items:center;gap:2px;margin-left:10px;padding-left:12px;border-left:1px solid var(--line)}
+.lang-sw a{position:relative;padding:8px 7px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--muted);transition:color .25s}
+.lang-sw a::after{content:"";position:absolute;left:7px;right:7px;bottom:3px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .35s var(--ease)}
+.lang-sw a:hover{color:var(--ink)}
+.lang-sw a.on{color:var(--ink)}
+.lang-sw a.on::after{transform:scaleX(1)}
+@media (max-width:1024px){
+  .lang-sw{margin:18px 0 0;padding:0;border:0;gap:8px}
+  .lang-sw a{flex:1;text-align:center;padding:12px 0;border:1px solid var(--line);font-size:14px}
+  .lang-sw a.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .lang-sw a::after{display:none}
+}
+/* Cince: Google Fonts yuklenmez (Cin'de engelli); sistem CJK fontlari */
+.lang-zh{--font:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;--mono:ui-monospace,Consolas,"PingFang SC","Microsoft YaHei",monospace}
+.lang-zh h1,.lang-zh h2,.lang-zh h3,.lang-zh .slide-title,.lang-zh .stat-val{letter-spacing:0}
+.lang-zh .slide-title{line-height:1.12}
+.lang-zh .sec-label,.lang-zh .hero .eyebrow,.lang-zh .crumbs{letter-spacing:.04em}

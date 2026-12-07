@@ -2,6 +2,34 @@
 const fs = require('fs');
 const path = require('path');
 const PUB = path.join(__dirname, '..', 'public');
+const { STR, META, localize, pick, enabledLangs } = require('../lib/i18n');
+/* aktif dil baglami (render senkron oldugu icin modul duzeyinde guvenli) */
+let LANG = 'tr', S = STR.tr, BASE = '', NEWS = '/haberler';
+function setLang(lang) {
+  LANG = STR[lang] ? lang : 'tr'; S = STR[LANG];
+  BASE = LANG === 'tr' ? '' : '/' + LANG;
+  NEWS = BASE + '/' + META[LANG].newsPath;
+}
+const homePath = (l) => (l === 'tr' ? '/' : '/' + l + '/');
+const newsPath = (l) => (l === 'tr' ? '' : '/' + l) + '/' + META[l].newsPath;
+/* icerikteki baglantilari aktif dile uyarla: #bolum, /haberler, / */
+function lhref(h, home) {
+  const u = url(h);
+  if (u.startsWith('#')) return u === '#' || home ? u : BASE + '/' + u;
+  if (u === '/') return homePath(LANG);
+  if (u === '/haberler' || u.startsWith('/haberler/') || u.startsWith('/haberler#')) return NEWS + u.slice('/haberler'.length);
+  return u;
+}
+/* haber adresleri tum dillerde Turkce basliktan uretilir */
+function prepare(raw, lang) {
+  setLang(lang);
+  const c = localize(raw || {}, LANG);
+  const rawNews = (raw && raw.news && Array.isArray(raw.news.items)) ? raw.news.items : [];
+  if (c.news && Array.isArray(c.news.items)) {
+    c.news.items.forEach((it, i) => { const r = rawNews[i] || {}; it.slug = pick(r.slug, 'tr') || pick(r.title, 'tr') || it.slug; });
+  }
+  return c;
+}
 /* cache-busting: file modification time as version */
 const ver = (f) => { try { return Math.floor(fs.statSync(path.join(PUB, f)).mtimeMs).toString(36); } catch { return '1'; } };
 /* Server-side renderer for the public site. Every value comes from data/content.json
@@ -46,13 +74,18 @@ function secHead(n, s, extra = '') {
     </div>`;
 }
 
-const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 function dateParts(d) {
   const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return null;
-  return { day: m[3], month: MONTHS[Number(m[2]) - 1] || '', year: m[1] };
+  return { day: m[3], month: S.months[Number(m[2]) - 1] || '', year: m[1] };
 }
-const fmtDate = (d) => { const p = dateParts(d); return p ? `${Number(p.day)} ${p.month} ${p.year}` : esc(d); };
+const fmtDate = (d) => {
+  const p = dateParts(d); if (!p) return esc(d);
+  if (LANG === 'zh') return `${p.year}年${p.month}${Number(p.day)}日`;
+  if (LANG === 'en') return `${p.month} ${Number(p.day)}, ${p.year}`;
+  return `${Number(p.day)} ${p.month} ${p.year}`;
+};
+const shortMonth = (m) => (LANG === 'zh' ? m : m.slice(0, 3));
 const slugify = (s) => String(s || '').toLowerCase()
   .replace(/[çğıöşü]/g, (ch) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' }[ch]))
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
@@ -73,19 +106,20 @@ function newsCard(it) {
   const p = dateParts(it.date);
   return `
         <article class="news-card reveal">
-          <a class="news-img" href="/haberler/${esc(newsSlug(it))}" tabindex="-1" aria-hidden="true">
+          <a class="news-img" href="${NEWS}/${esc(newsSlug(it))}" tabindex="-1" aria-hidden="true">
             ${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}
-            ${p ? `<span class="news-date"><b>${esc(p.day)}</b>${esc(p.month.slice(0, 3))}</span>` : ''}
+            ${p ? `<span class="news-date"><b>${esc(p.day)}</b>${esc(shortMonth(p.month))}</span>` : ''}
           </a>
           <div class="news-body">
-            <h3><a href="/haberler/${esc(newsSlug(it))}">${esc(it.title)}</a></h3>
+            <h3><a href="${NEWS}/${esc(newsSlug(it))}">${esc(it.title)}</a></h3>
             ${it.summary ? `<p>${esc(it.summary)}</p>` : ''}
-            <a class="more" href="/haberler/${esc(newsSlug(it))}">Devamını oku${arrow}</a>
+            <a class="more" href="${NEWS}/${esc(newsSlug(it))}">${esc(S.readMore)}${arrow}</a>
           </div>
         </article>`;
 }
 
-function renderSite(c) {
+function renderSite(raw, lang = 'tr', ropts = {}) {
+  const c = prepare(raw, lang);
   const site = c.site || {};
   let n = 0;
   const on = (s) => s && s.visible !== false;
@@ -96,24 +130,24 @@ function renderSite(c) {
     const slides = heroSlides(c.hero);
     const interval = Math.min(Math.max(Number(c.hero.interval) || 7, 3), 30);
     hero = `
-  <section class="hero" id="top" data-slider data-interval="${interval}" aria-roledescription="carousel" aria-label="Öne çıkanlar">
+  <section class="hero" id="top" data-slider data-interval="${interval}" aria-roledescription="carousel" aria-label="${esc(S.carousel)}">
     <div class="slides">
       ${slides.map((s, i) => {
         const vid = s.media === 'video' && s.video;
         const H = i === 0 ? 'h1' : 'h2';
         return `
-      <div class="slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
+      <div class="slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="${esc(S.slide)}" aria-label="${i + 1} / ${slides.length}"${i ? ' aria-hidden="true"' : ''}>
         <div class="slide-media">
           ${s.image ? `<img src="${esc(s.image)}" alt=""${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}${focus(s.focus)}>` : ''}
           ${vid ? `<video muted loop playsinline preload="none"${s.image ? ` poster="${esc(s.image)}"` : ''} data-src="${esc(s.video)}"${focus(s.focus)}></video>` : ''}
         </div>
         <div class="wrap slide-copy">
           ${s.eyebrow ? `<p class="eyebrow"><span class="sq"></span>${esc(s.eyebrow)}</p>` : ''}
-          <${H} class="slide-title">${esc(s.title)}${s.titleAccent ? ` <em>${esc(s.titleAccent)}</em>` : ''}</${H}>
+          <${H} class="slide-title">${esc(s.title)}${s.titleAccent ? `${LANG === 'zh' ? '' : ' '}<em>${esc(s.titleAccent)}</em>` : ''}</${H}>
           ${s.text ? `<p class="lead">${esc(s.text)}</p>` : ''}
           <div class="actions">
-            ${s.primaryLabel ? `<a class="btn btn-accent" href="${url(s.primaryHref)}">${esc(s.primaryLabel)}${arrow}</a>` : ''}
-            ${s.secondaryLabel ? `<a class="btn btn-ghost" href="${url(s.secondaryHref)}">${esc(s.secondaryLabel)}</a>` : ''}
+            ${s.primaryLabel ? `<a class="btn btn-accent" href="${lhref(s.primaryHref, true)}">${esc(s.primaryLabel)}${arrow}</a>` : ''}
+            ${s.secondaryLabel ? `<a class="btn btn-ghost" href="${lhref(s.secondaryHref, true)}">${esc(s.secondaryLabel)}</a>` : ''}
           </div>
         </div>
       </div>`;
@@ -121,17 +155,17 @@ function renderSite(c) {
     </div>
     ${slides.length > 1 ? `
     <div class="wrap slider-ui">
-      <div class="slider-dots" role="tablist" aria-label="Slayt seç">
-        ${slides.map((s, i) => `<button type="button" role="tab" class="${i === 0 ? 'on' : ''}" aria-selected="${i === 0}" aria-label="${i + 1}. slayt"><span>${pad(i + 1)}</span><i><b></b></i></button>`).join('')}
+      <div class="slider-dots" role="tablist" aria-label="${esc(S.pickSlide)}">
+        ${slides.map((s, i) => `<button type="button" role="tab" class="${i === 0 ? 'on' : ''}" aria-selected="${i === 0}" aria-label="${esc(S.nthSlide(i + 1))}"><span>${pad(i + 1)}</span><i><b></b></i></button>`).join('')}
       </div>
       <div class="slider-arrows">
-        <button type="button" class="prev" aria-label="Önceki slayt">${arrow}</button>
-        <button type="button" class="next" aria-label="Sonraki slayt">${arrow}</button>
+        <button type="button" class="prev" aria-label="${esc(S.prev)}">${arrow}</button>
+        <button type="button" class="next" aria-label="${esc(S.next)}">${arrow}</button>
       </div>
     </div>` : ''}
   </section>
   ${brandNames.length ? `
-  <div class="ticker" aria-label="Çalıştığımız üreticiler">
+  <div class="ticker" aria-label="${esc(S.makers)}">
     <div class="ticker-track">${[0, 1].map((k) => `<div class="ticker-set"${k ? ' aria-hidden="true"' : ''}>${brandNames.map((b) => `<span>${esc(b)}</span>`).join('<i></i>')}<i></i></div>`).join('')}</div>
   </div>` : ''}`;
   }
@@ -258,10 +292,10 @@ function renderSite(c) {
         <p>${esc(c.cta.text)}</p>
       </div>
       <form class="part-search" data-part-search>
-        <label class="sr" for="pn">Parça numarası</label>
+        <label class="sr" for="pn">${esc(S.partNo)}</label>
         ${icon('search', 'ico ps-ico')}
-        <input id="pn" name="pn" placeholder="Örn. STM32F407VGT6" autocomplete="off" required>
-        <button class="btn btn-dark" type="submit">${esc(c.cta.buttonLabel || 'Sorgula')}${arrow}</button>
+        <input id="pn" name="pn" placeholder="${esc(S.partPh)}" autocomplete="off" required>
+        <button class="btn btn-dark" type="submit">${esc(c.cta.buttonLabel || S.query)}${arrow}</button>
       </form>
     </div>
   </section>` : '';
@@ -272,7 +306,7 @@ function renderSite(c) {
     <div class="wrap">
       <div class="split-head">${secHead(++n, c.news)}</div>
       <div class="news-grid">${allNews.slice(0, 3).map(newsCard).join('')}</div>
-      ${allNews.length > 3 ? `<p class="news-all"><a class="btn btn-line" href="/haberler">Tüm yazılar${arrow}</a></p>` : ''}
+      ${allNews.length > 3 ? `<p class="news-all"><a class="btn btn-line" href="${NEWS}">${esc(S.allPosts)}${arrow}</a></p>` : ''}
     </div>
   </section>` : '';
 
@@ -282,46 +316,52 @@ function renderSite(c) {
       <div class="contact-info">
         ${secHead(++n, c.contact)}
         <dl class="cinfo">
-          <div><dt>Adres</dt><dd>${esc(site.address)}</dd></div>
-          <div><dt>Telefon</dt><dd><a href="${esc(tel(site.phone))}">${esc(site.phone)}</a></dd></div>
-          <div><dt>E-posta</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a>${site.salesEmail ? `<br><a href="mailto:${esc(site.salesEmail)}">${esc(site.salesEmail)}</a>` : ''}</dd></div>
-          <div><dt>Çalışma saatleri</dt><dd>${esc(site.hours)}</dd></div>
+          <div><dt>${esc(S.address)}</dt><dd>${esc(site.address)}</dd></div>
+          <div><dt>${esc(S.phone)}</dt><dd><a href="${esc(tel(site.phone))}">${esc(site.phone)}</a></dd></div>
+          <div><dt>${esc(S.email)}</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a>${site.salesEmail ? `<br><a href="mailto:${esc(site.salesEmail)}">${esc(site.salesEmail)}</a>` : ''}</dd></div>
+          <div><dt>${esc(S.hours)}</dt><dd>${esc(site.hours)}</dd></div>
         </dl>
-        ${/^https:\/\/(www\.)?google\.[a-z.]+\/maps/i.test(site.mapEmbed || '') ? `<div class="map"><iframe src="${esc(site.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Konum"></iframe></div>` : ''}
+        ${LANG !== 'zh' && /^https:\/\/(www\.)?google\.[a-z.]+\/maps/i.test(site.mapEmbed || '') ? `<div class="map"><iframe src="${esc(site.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${esc(S.location)}"></iframe></div>` : ''}
       </div>
       <form class="cform" data-contact data-success="${esc(c.contact.successMessage)}" novalidate>
-        <p class="cform-title"><span class="led"></span>Talep formu</p>
+        <p class="cform-title"><span class="led"></span>${esc(S.formTitle)}</p>
         <div class="row2">
-          <label><span>Ad Soyad *</span><input name="name" required autocomplete="name"></label>
-          <label><span>Firma</span><input name="company" autocomplete="organization"></label>
+          <label><span>${esc(S.fName)}</span><input name="name" required autocomplete="name"></label>
+          <label><span>${esc(S.fCompany)}</span><input name="company" autocomplete="organization"></label>
         </div>
         <div class="row2">
-          <label><span>E-posta *</span><input name="email" type="email" required autocomplete="email"></label>
-          <label><span>Telefon</span><input name="phone" autocomplete="tel"></label>
+          <label><span>${esc(S.fEmail)}</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span>${esc(S.fPhone)}</span><input name="phone" autocomplete="tel"></label>
         </div>
         <fieldset class="subjects">
-          <legend>Konu</legend>
+          <legend>${esc(S.fSubject)}</legend>
           ${list(c.contact.subjects).map((s, i) => `<label class="chip"><input type="radio" name="subject" value="${esc(s.text)}"${i === 0 ? ' checked' : ''}><span>${esc(s.text)}</span></label>`).join('')}
         </fieldset>
-        <label><span>Mesajınız *</span><textarea name="message" rows="5" required placeholder="Parça numaraları, adetler ve istenen teslim tarihi…"></textarea></label>
+        <label><span>${esc(S.fMessage)}</span><textarea name="message" rows="5" required placeholder="${esc(S.fMessagePh)}"></textarea></label>
+        <input type="hidden" name="lang" value="${LANG}">
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="cform-foot">
-          <p class="note">Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır.</p>
-          <button class="btn btn-primary" type="submit">Gönder${arrow}</button>
+          <p class="note">${esc(S.fNote)}</p>
+          <button class="btn btn-primary" type="submit">${esc(S.send)}${arrow}</button>
         </div>
         <p class="form-status" role="status"></p>
       </form>
     </div>
   </section>` : '';
 
-  return shell(c, `${hero}${stats}${about}${products}${services}${process}${sectors}${quality}${brands}${cta}${news}${contact}`, { home: true });
+  return shell(c, `${hero}${stats}${about}${products}${services}${process}${sectors}${quality}${brands}${cta}${news}${contact}`, { home: true, raw, origin: ropts.origin, alt: (l) => homePath(l) });
 }
 
 /* ortak sayfa iskeleti: ust bar, menu, footer. Alt sayfalarda (#bolum) baglantilari ana sayfaya yonlenir. */
 function shell(c, main, opts = {}) {
   const t = c.theme || {}, site = c.site || {}, seo = c.seo || {};
   const home = Boolean(opts.home);
-  const href = (h) => { const u = url(h); return !home && u.startsWith('#') ? '/' + u : u; };
+  const href = (h) => lhref(h, home);
+  const langs = enabledLangs(opts.raw);
+  const origin = String(opts.origin || '');
+  const alt = opts.alt || homePath;
+  const switcher = langs.length > 1 ? `<div class="lang-sw" aria-label="${esc(S.language)}">${langs.map((l) => `<a href="${esc(alt(l))}" hreflang="${META[l].html}" lang="${META[l].html}"${l === LANG ? ' class="on" aria-current="true"' : ''}>${esc(META[l].label)}</a>`).join('')}</div>` : '';
+  const hreflang = langs.length > 1 ? langs.map((l) => `<link rel="alternate" hreflang="${META[l].html}" href="${esc(origin + alt(l))}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${esc(origin + alt('tr'))}">` : '';
   const title = opts.title ? `${opts.title} — ${site.name || ''}` : (seo.title || site.name);
   const desc = opts.description || seo.description;
   const f = c.footer || {};
@@ -334,9 +374,9 @@ function shell(c, main, opts = {}) {
           <img src="${esc(site.logoLight || site.logo)}" alt="${esc(site.name)}" class="foot-logo">
           <p>${esc(f.text)}</p>
         </div>
-        <nav class="foot-col" aria-label="Alt menü"><p class="fh">Sayfalar</p>${list(c.nav).map((l) => `<a href="${href(l.href)}">${esc(l.label)}</a>`).join('')}</nav>
-        <div class="foot-col"><p class="fh">İletişim</p><a href="${esc(tel(site.phone))}">${esc(site.phone)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><span>${esc(site.address)}</span></div>
-        <div class="foot-col"><p class="fh">Takip edin</p>${list(f.social).map((s) => `<a href="${url(s.url)}" target="_blank" rel="noopener">${esc(s.platform)} ↗</a>`).join('')}</div>
+        <nav class="foot-col" aria-label="${esc(S.footMenu)}"><p class="fh">${esc(S.pages)}</p>${list(c.nav).map((l) => `<a href="${href(l.href)}">${esc(l.label)}</a>`).join('')}</nav>
+        <div class="foot-col"><p class="fh">${esc(S.contact)}</p><a href="${esc(tel(site.phone))}">${esc(site.phone)}</a><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><span>${esc(site.address)}</span></div>
+        <div class="foot-col"><p class="fh">${esc(S.follow)}</p>${list(f.social).map((s) => `<a href="${url(s.url)}" target="_blank" rel="noopener">${esc(s.platform)} ↗</a>`).join('')}</div>
       </div>
       <div class="foot-bottom">
         <p>${esc(f.copyright)}</p>
@@ -346,7 +386,7 @@ function shell(c, main, opts = {}) {
   </footer>`;
 
   return `<!doctype html>
-<html lang="tr">
+<html lang="${META[LANG].html}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -355,18 +395,20 @@ function shell(c, main, opts = {}) {
 ${home ? `<meta name="keywords" content="${esc(seo.keywords)}">` : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
+<meta property="og:locale" content="${META[LANG].og}">
+${hreflang}
 <meta property="og:type" content="${home ? 'website' : 'article'}">
 ${opts.image ? `<meta property="og:image" content="${esc(opts.image)}">` : ''}
 <meta name="theme-color" content="${esc(color(t.primary, '#151A4E'))}">
 <link rel="icon" href="${esc(site.favicon || '/uploads/favicon.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+${LANG === 'zh' ? '' : `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">`}
 <link rel="stylesheet" href="/css/site.css?v=${ver('css/site.css')}">
 <style>:root{--primary:${color(t.primary, '#151A4E')};--accent:${color(t.accent, '#FFB000')};--bg:${color(t.background, '#F4F2ED')};--surface:${color(t.surface, '#FFFFFF')};--ink:${color(t.ink, '#0D1033')}}</style>
 </head>
-<body class="${home ? 'is-home' : 'is-sub'}" data-fx="${fxOn}">
-<a class="skip" href="#main">İçeriğe geç</a>
+<body class="${home ? 'is-home' : 'is-sub'} lang-${LANG}" data-fx="${fxOn}">
+<a class="skip" href="#main">${esc(S.skip)}</a>
 ${site.topbarNote || site.phone ? `
 <div class="topbar">
   <div class="wrap topbar-in">
@@ -376,21 +418,22 @@ ${site.topbarNote || site.phone ? `
 </div>` : ''}
 <header class="header" data-header>
   <div class="wrap header-in">
-    <a href="${home ? '#top' : '/'}" class="brand" aria-label="${esc(site.name)} ana sayfa"><img src="${esc(site.logo)}" alt="${esc(site.name)}"></a>
-    <nav class="nav" data-nav aria-label="Ana menü">
+    <a href="${home ? '#top' : homePath(LANG)}" class="brand" aria-label="${esc(site.name)} ${esc(S.homeAria)}"><img src="${esc(site.logo)}" alt="${esc(site.name)}"></a>
+    <nav class="nav" data-nav aria-label="${esc(S.mainMenu)}">
       ${list(c.nav).map((l) => `<a href="${href(l.href)}">${esc(l.label)}</a>`).join('')}
+      ${switcher}
       ${c.header && c.header.ctaLabel ? `<a class="btn btn-primary btn-sm nav-cta" href="${href(c.header.ctaHref)}">${esc(c.header.ctaLabel)}${arrow}</a>` : ''}
     </nav>
-    <button class="burger" data-burger aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+    <button class="burger" data-burger aria-label="${esc(S.openMenu)}" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 <main id="main">
 ${main}
 </main>
 ${footer}
-<nav class="mbar" data-mbar aria-label="Hızlı iletişim">
-  <a href="${esc(tel(site.phone))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a>
-  <a class="go" href="${href((c.header && c.header.ctaHref) || '#iletisim')}">${esc((c.header && c.header.ctaLabel) || 'Teklif İsteyin')}${arrow}</a>
+<nav class="mbar" data-mbar aria-label="${esc(S.quick)}">
+  <a href="${esc(tel(site.phone))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>${esc(S.call)}</a>
+  <a class="go" href="${href((c.header && c.header.ctaHref) || '#iletisim')}">${esc((c.header && c.header.ctaLabel) || S.quote)}${arrow}</a>
 </nav>
 <script src="/js/site.js?v=${ver('js/site.js')}" defer></script>
 <script src="/js/fx.js?v=${ver('js/fx.js')}" defer></script>
@@ -401,24 +444,26 @@ ${footer}
 /* haber govdesi: bos satir = paragraf, tek satir sonu = <br> */
 function articleBody(text) { return paras(text); }
 
-function renderNewsIndex(c) {
+function renderNewsIndex(raw, lang = 'tr', ropts = {}) {
+  const c = prepare(raw, lang);
   const all = newsList(c), s = c.news || {};
   const main = `
   <section class="page-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/">Ana sayfa</a><span>/</span>${esc(s.label || 'Haberler')}</p>
-      <h1>${esc(s.title || 'Haberler')}</h1>
+      <p class="crumbs"><a href="${homePath(LANG)}">${esc(S.home)}</a><span>/</span>${esc(s.label || S.news)}</p>
+      <h1>${esc(s.title || S.news)}</h1>
     </div>
   </section>
   <section class="news section page-body">
     <div class="wrap">
-      ${all.length ? `<div class="news-grid">${all.map(newsCard).join('')}</div>` : '<p>Henüz yazı yok.</p>'}
+      ${all.length ? `<div class="news-grid">${all.map(newsCard).join('')}</div>` : `<p>${esc(S.noPosts)}</p>`}
     </div>
   </section>`;
-  return shell(c, main, { title: s.label || 'Haberler' });
+  return shell(c, main, { title: s.label || S.news, raw, origin: ropts.origin, alt: newsPath });
 }
 
-function renderArticle(c, slug) {
+function renderArticle(raw, slug, lang = 'tr', ropts = {}) {
+  const c = prepare(raw, lang);
   const all = newsList(c);
   const it = all.find((x) => newsSlug(x) === slug);
   if (!it) return null;
@@ -427,7 +472,7 @@ function renderArticle(c, slug) {
   <article class="article">
     <header class="page-head">
       <div class="wrap narrow-wrap">
-        <p class="crumbs"><a href="/">Ana sayfa</a><span>/</span><a href="/haberler">${esc((c.news && c.news.label) || 'Haberler')}</a></p>
+        <p class="crumbs"><a href="${homePath(LANG)}">${esc(S.home)}</a><span>/</span><a href="${NEWS}">${esc((c.news && c.news.label) || S.news)}</a></p>
         <h1>${esc(it.title)}</h1>
         ${it.date ? `<p class="art-date">${fmtDate(it.date)}</p>` : ''}
       </div>
@@ -436,17 +481,18 @@ function renderArticle(c, slug) {
       ${it.image ? `<figure class="art-img"><img src="${esc(it.image)}" alt=""></figure>` : ''}
       ${it.summary ? `<p class="art-lead">${esc(it.summary)}</p>` : ''}
       <div class="art-body">${articleBody(it.body)}</div>
-      <p class="art-back"><a class="btn btn-line" href="/haberler">Tüm yazılar</a> <a class="btn btn-primary" href="/#iletisim">Teklif Alın${arrow}</a></p>
+      <p class="art-back"><a class="btn btn-line" href="${NEWS}">${esc(S.allPosts)}</a> <a class="btn btn-primary" href="${homePath(LANG)}#iletisim">${esc(S.getQuote)}${arrow}</a></p>
     </div>
   </article>
   ${others.length ? `
   <section class="news section related">
     <div class="wrap">
-      <h2 class="related-title">Diğer yazılar</h2>
+      <h2 class="related-title">${esc(S.otherPosts)}</h2>
       <div class="news-grid">${others.map(newsCard).join('')}</div>
     </div>
   </section>` : ''}`;
-  return shell(c, main, { title: it.title, description: it.summary, image: it.image });
+  const sl = esc(newsSlug(it));
+  return shell(c, main, { title: it.title, description: it.summary, image: it.image, raw, origin: ropts.origin, alt: (l) => newsPath(l) + '/' + sl });
 }
 
 module.exports = { renderSite, renderNewsIndex, renderArticle };

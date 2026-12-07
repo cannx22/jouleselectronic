@@ -10,13 +10,15 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const accent = () => getComputedStyle(root).getPropertyValue('--accent').trim() || '#FFB000';
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+  const W = { tr: { read: 'Oku', top: 'Sayfanın başına dön' }, en: { read: 'Read', top: 'Back to top' }, zh: { read: '阅读', top: '返回顶部' } }[(root.lang || 'tr').slice(0, 2)]
+    || { read: 'Oku', top: 'Sayfanın başına dön' };
 
   /* ---------- kaydirma ilerleme cubugu + basa don ---------- */
   const bar = document.createElement('div');
   bar.className = 'fx-progress'; bar.setAttribute('aria-hidden', 'true');
   document.body.appendChild(bar);
   const top = document.createElement('button');
-  top.type = 'button'; top.className = 'fx-top'; top.setAttribute('aria-label', 'Sayfanın başına dön');
+  top.type = 'button'; top.className = 'fx-top'; top.setAttribute('aria-label', W.top);
   top.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="22"/><circle class="val" cx="24" cy="24" r="22"/><path d="M24 31V17M18 22.5l6-6 6 6" fill="none"/></svg>';
   document.body.appendChild(top);
   top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
@@ -79,7 +81,7 @@
       halo.classList.toggle('is-hot', Boolean(hot) && !big);
       halo.classList.toggle('is-big', Boolean(big));
       halo.classList.toggle('on-dark', Boolean(t.closest('.dark,.hero,.footer,.topbar')));
-      const lab = card ? 'Oku' : '';
+      const lab = card ? W.read : '';
       halo.classList.toggle('has-label', Boolean(lab));
       label.textContent = lab;
     });

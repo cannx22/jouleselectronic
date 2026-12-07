@@ -2,5 +2,6 @@ node_modules/
 data/content.json
 data/auth.json
 data/messages.json
+data/settings.json
 *.tmp
 storage/

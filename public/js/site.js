@@ -2,6 +2,12 @@
   document.documentElement.classList.add('js');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const LANG = (document.documentElement.lang || 'tr').slice(0, 2);
+  const L = {
+    tr: { check: 'Lütfen işaretli alanları kontrol edin.', fail: 'Gönderilemedi', ok: 'Mesajınız alındı.', part: (pn) => `Parça sorgusu: ${pn}\nAdet: \nİstenen teslim tarihi: ` },
+    en: { check: 'Please check the highlighted fields.', fail: 'Could not be sent', ok: 'Your message has been received.', part: (pn) => `Part inquiry: ${pn}\nQuantity: \nRequired delivery date: ` },
+    zh: { check: '请检查标记的字段。', fail: '发送失败', ok: '我们已收到您的留言。', part: (pn) => `料号查询：${pn}\n数量：\n要求交期：` },
+  }[LANG] || null;
 
   /* sticky header border */
   const header = $('[data-header]');
@@ -179,7 +185,7 @@
     e.preventDefault();
     const pn = ps.pn.value.trim();
     if (!form) return;
-    form.message.value = `Parça sorgusu: ${pn}\nAdet: \nİstenen teslim tarihi: `;
+    form.message.value = (L || {}).part ? L.part(pn) : pn;
     $('#iletisim').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => form.name.focus({ preventScroll: true }), 700);
   });
@@ -195,17 +201,17 @@
       const ok = n === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()) : f.value.trim() !== '';
       f.classList.toggle('invalid', !ok); if (!ok) bad = true;
     });
-    if (bad) { status.className = 'form-status err'; status.textContent = 'Lütfen işaretli alanları kontrol edin.'; return; }
+    if (bad) { status.className = 'form-status err'; status.textContent = (L || {}).check || 'Lütfen işaretli alanları kontrol edin.'; return; }
     const btn = $('button[type=submit]', form);
     btn.disabled = true;
     try {
       const data = Object.fromEntries(new FormData(form));
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(out.error || 'Gönderilemedi');
+      if (!res.ok) throw new Error(out.error || (L || {}).fail || 'Gönderilemedi');
       form.reset();
       status.className = 'form-status ok';
-      status.textContent = form.dataset.success || 'Mesajınız alındı.';
+      status.textContent = form.dataset.success || (L || {}).ok || 'Mesajınız alındı.';
     } catch (err) {
       status.className = 'form-status err';
       status.textContent = err.message;

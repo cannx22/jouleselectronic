@@ -4,4 +4,5 @@ storage
 data/content.json
 data/auth.json
 data/messages.json
+data/settings.json
 *.tmp

@@ -25,6 +25,15 @@
   };
   const clone = (x) => JSON.parse(JSON.stringify(x));
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* cok dil: metin alani ya duz string (Turkce) ya da { tr, en, zh } */
+  const LANGS = ['tr', 'en', 'zh'];
+  const LANG_NAME = { tr: 'Türkçe', en: 'İngilizce', zh: 'Çince' };
+  const LANG_SHORT = { tr: 'TR', en: 'EN', zh: '中文' };
+  const isT = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v) && 'tr' in v && Object.keys(v).every((k) => LANGS.includes(k));
+  const trOf = (v) => (isT(v) ? v.tr || '' : (v ?? ''));
+  const inLang = (v, l) => (l === 'tr' ? trOf(v) : (isT(v) ? v[l] || '' : ''));
+  const shown = (v, l) => inLang(v, l) || trOf(v);
+  const translatable = (f) => (f.type === 'text' || f.type === 'textarea') && !f.mono && !f.noT && f.inputType !== 'date';
   const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 
   async function api(path, opts = {}) {
@@ -76,12 +85,12 @@
         { type: 'image', path: 'site.favicon', label: 'Favicon (tarayıcı sekmesi ikonu)', hint: 'Kare, en az 64×64 px', contain: true, small: true },
         { type: 'heading', label: 'İletişim' },
         { type: 'row', fields: [
-          { type: 'text', path: 'site.phone', label: 'Telefon' },
+          { type: 'text', path: 'site.phone', label: 'Telefon', noT: true },
           { type: 'text', path: 'site.hours', label: 'Çalışma saatleri' },
         ] },
         { type: 'row', fields: [
-          { type: 'text', path: 'site.email', label: 'Genel e-posta' },
-          { type: 'text', path: 'site.salesEmail', label: 'Satış e-postası', hint: 'Boş bırakılırsa gösterilmez' },
+          { type: 'text', path: 'site.email', label: 'Genel e-posta', noT: true },
+          { type: 'text', path: 'site.salesEmail', label: 'Satış e-postası', hint: 'Boş bırakılırsa gösterilmez', noT: true },
         ] },
         { type: 'textarea', path: 'site.address', label: 'Adres', rows: 2 },
         { type: 'text', path: 'site.mapEmbed', label: 'Google Haritalar yerleştirme adresi', mono: true,
@@ -125,7 +134,7 @@
     { id: 'seo', title: 'SEO & Paylaşım', icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
       desc: 'Google arama sonuçlarında ve sosyal medya paylaşımlarında görünen bilgiler.',
       fields: [
-        { type: 'serp' },
+        { type: 'serp', always: true },
         { type: 'text', path: 'seo.title', label: 'Sayfa başlığı', max: 65, hint: 'İdeal uzunluk 50–60 karakter' },
         { type: 'textarea', path: 'seo.description', label: 'Açıklama', rows: 3, max: 160, hint: 'İdeal uzunluk 140–160 karakter' },
         { type: 'text', path: 'seo.keywords', label: 'Anahtar kelimeler', hint: 'Virgülle ayırın' },
@@ -172,7 +181,7 @@
         visible('stats'),
         { type: 'list', path: 'stats.items', label: 'Rakamlar', titleKey: 'label', compact: true, newItem: { value: '100', suffix: '+', label: 'Yeni rakam' },
           fields: [
-            { type: 'text', key: 'value', label: 'Değer', hint: 'Örn. 48.000 veya %99,6', w: 'sm' },
+            { type: 'text', key: 'value', label: 'Değer', hint: 'Örn. 48.000 veya %99,6', w: 'sm', noT: true },
             { type: 'text', key: 'suffix', label: 'Ek', w: 'xs' },
             { type: 'text', key: 'label', label: 'Açıklama' },
           ] },
@@ -187,7 +196,7 @@
           { type: 'image', path: 'about.image2', label: 'İkinci görsel', hint: 'Boş bırakılabilir' },
         ] },
         { type: 'row', fields: [
-          { type: 'text', path: 'about.badgeValue', label: 'Rozet değeri', hint: 'Örn. 2026' },
+          { type: 'text', path: 'about.badgeValue', label: 'Rozet değeri', hint: 'Örn. 2026', noT: true },
           { type: 'text', path: 'about.badgeLabel', label: 'Rozet etiketi', hint: 'Örn. Kuruluş' },
         ] },
         { type: 'list', path: 'about.bullets', label: 'Öne çıkan maddeler', titleKey: 'text', compact: true, newItem: { text: 'Yeni madde' },
@@ -236,7 +245,7 @@
         visible('brands'), ...head('brands'),
         { type: 'list', path: 'brands.items', label: 'Markalar', titleKey: 'name', grid: true, newItem: { name: 'Yeni marka', logo: '', url: '' },
           fields: [
-            { type: 'text', key: 'name', label: 'Marka adı' },
+            { type: 'text', key: 'name', label: 'Marka adı', noT: true },
             { type: 'image', key: 'logo', label: 'Logo', contain: true, small: true },
             { type: 'text', key: 'url', label: 'Web sitesi', hint: 'İsteğe bağlı', mono: true },
           ] },
@@ -294,12 +303,13 @@
         { type: 'textarea', path: 'footer.text', label: 'Kısa tanıtım', rows: 2 },
         { type: 'text', path: 'footer.copyright', label: 'Telif satırı' },
         { type: 'list', path: 'footer.social', label: 'Sosyal medya', titleKey: 'platform', compact: true, newItem: { platform: 'Platform', url: 'https://' },
-          fields: [{ type: 'text', key: 'platform', label: 'Platform', w: 'sm' }, { type: 'text', key: 'url', label: 'Adres', mono: true }] },
+          fields: [{ type: 'text', key: 'platform', label: 'Platform', w: 'sm', noT: true }, { type: 'text', key: 'url', label: 'Adres', mono: true }] },
         { type: 'list', path: 'footer.legal', label: 'Yasal bağlantılar', titleKey: 'label', compact: true, newItem: { label: 'Yeni bağlantı', href: '#' },
           fields: [{ type: 'text', key: 'label', label: 'Metin' }, { type: 'text', key: 'href', label: 'Bağlantı', mono: true }] },
       ] },
 
     { group: 'Yönetim' },
+    { id: 'languages', title: 'Diller & Çeviri', icon: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5Z"/>', custom: renderLanguages, noPreview: true, anyLang: true },
     { id: 'messages', title: 'Gelen Mesajlar', icon: '<path d="M4 5h16v11H8l-4 4z"/>', custom: renderMessages, noPreview: true },
     { id: 'media', title: 'Medya Kütüphanesi', icon: '<rect x="3.5" y="4.5" width="17" height="15"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>', custom: renderMedia, noPreview: true },
     { id: 'account', title: 'Hesap & Güvenlik', icon: '<rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>', custom: renderAccount, noPreview: true },
@@ -314,7 +324,7 @@
   ];
 
   /* ---------------- state ---------------- */
-  let content = null, saved = '', current = 'dashboard', unread = 0;
+  let content = null, saved = '', current = 'dashboard', unread = 0, lang = 'tr';
   const openCards = new Map(); // list path -> Set of open indexes
 
   const isDirty = () => JSON.stringify(content) !== saved;
@@ -327,7 +337,7 @@
 
   /* ---------------- field renderers ---------------- */
   function renderFields(fields, obj, ctx) {
-    return h('div', { class: 'fields' }, fields.map((f) => renderField(f, obj, ctx)));
+    return h('div', { class: 'fields' }, fields.map((f) => renderField(f, obj, ctx)).filter(Boolean));
   }
   function bindKey(f) { return f.key || f.path; }
   function read(obj, f) { return f.key ? obj[f.key] : getPath(obj, f.path); }
@@ -340,14 +350,22 @@
       f.hint ? h('small', { class: 'f-hint' }, f.hint) : null);
   }
 
+  /* yabanci dil modunda yalnizca cevrilebilir metinler (ve onlari iceren listeler) gosterilir */
+  function hasT(fields) { return fields.some((x) => (x.type === 'row' || x.type === 'list' ? hasT(x.fields) : translatable(x))); }
   function renderField(f, obj, ctx) {
+    if (lang !== 'tr' && !f.always) {
+      if (f.type === 'row') { const kids = f.fields.map((x) => renderField(x, obj, ctx)).filter(Boolean); return kids.length ? h('div', { class: 'f-row' }, kids) : null; }
+      if (f.type === 'list') { if (!hasT(f.fields)) return null; }
+      else if (!translatable(f)) return null;
+    }
+    if (translatable(f)) return textField(f, obj, ctx);
     switch (f.type) {
       case 'heading':
         return h('div', { class: 'f-heading' }, h('h3', {}, f.label), f.hint ? h('p', {}, f.hint) : null);
       case 'row':
         return h('div', { class: 'f-row' }, f.fields.map((x) => renderField(x, obj, ctx)));
       case 'text': case 'textarea': {
-        const val = read(obj, f) ?? '';
+        const val = trOf(read(obj, f));
         const counter = f.max ? h('em', { class: 'count' }) : null;
         const upd = (v) => { if (counter) { counter.textContent = `${v.length}/${f.max}`; counter.classList.toggle('over', v.length > f.max); } };
         const input = f.type === 'textarea'
@@ -411,13 +429,77 @@
         h('div', { class: 'preset-row' }, PRESETS.map((p) => h('button', { type: 'button', class: 'preset', onclick: () => { Object.assign(content.theme, p); delete content.theme.name; renderPage(); changed(); } },
           h('span', { class: 'chips' }, ['primary', 'accent', 'background', 'ink'].map((k) => h('i', { style: `background:${p[k]}` }))), p.name))));
       case 'serp': {
+        /* (yabanci dilde de gosterilir) */
         const box = h('div', { class: 'serp' });
-        const draw = () => { box.innerHTML = `<p class="serp-url">${esc(location.host)} › </p><p class="serp-title">${esc(content.seo.title)}</p><p class="serp-desc">${esc(content.seo.description)}</p>`; };
+        const draw = () => { box.innerHTML = `<p class="serp-url">${esc(location.host)} › ${lang === 'tr' ? '' : lang}</p><p class="serp-title">${esc(shown(content.seo.title, lang))}</p><p class="serp-desc">${esc(shown(content.seo.description, lang))}</p>`; };
         draw(); document.addEventListener('input', draw);
         return h('div', { class: 'f' }, h('span', { class: 'f-label' }, 'Google görünümü'), box);
       }
     }
     return h('div');
+  }
+
+  /* cevrilebilir metin: Turkce modda .tr, yabanci dilde o dilin degeri duzenlenir */
+  function setLangValue(obj, f, l, v) {
+    const cur = read(obj, f);
+    if (l === 'tr') { if (isT(cur)) { cur.tr = v; changed(); } else write(obj, f, v); return; }
+    const o = isT(cur) ? cur : { tr: cur ?? '' };
+    o[l] = v;
+    write(obj, f, o);
+  }
+  function textField(f, obj, ctx) {
+    const src = trOf(read(obj, f));
+    const val = inLang(read(obj, f), lang);
+    const counter = f.max ? h('em', { class: 'count' }) : null;
+    const upd = (v) => { if (counter) { counter.textContent = `${v.length}/${f.max}`; counter.classList.toggle('over', v.length > f.max); } };
+    const input = f.type === 'textarea'
+      ? h('textarea', { rows: f.rows || 3 })
+      : h('input', { type: f.inputType || 'text' });
+    input.value = val; upd(val);
+    const foreign = lang !== 'tr';
+    if (foreign) { input.placeholder = src; input.lang = lang === 'zh' ? 'zh-Hans' : 'en'; }
+    const onIn = () => { setLangValue(obj, f, lang, input.value); upd(input.value); box.classList.toggle('t-missing', foreign && Boolean(src.trim()) && !input.value.trim()); ctx && ctx.onInput && ctx.onInput(); };
+    input.addEventListener('input', onIn);
+    let btn = null;
+    if (foreign && src.trim()) {
+      btn = h('button', { type: 'button', class: 't-btn', title: 'Türkçe metni ' + LANG_NAME[lang] + 'ye çevir', onclick: async (e) => {
+        e.preventDefault();
+        btn.disabled = true; btn.textContent = 'Çevriliyor…';
+        try { const r = await api('/api/admin/translate', { method: 'POST', body: JSON.stringify({ target: lang, texts: [src] }) }); input.value = r.texts[0] || ''; onIn(); }
+        catch (er) { toast(er.message, 'err'); }
+        btn.disabled = false; btn.textContent = '↻ Türkçeden çevir';
+      } }, '↻ Türkçeden çevir');
+    }
+    const extra = h('span', { class: 't-extra' }, counter, btn);
+    const hint = foreign
+      ? h('small', { class: 'f-hint t-src' }, h('b', {}, 'TR '), src ? (src.length > 180 ? src.slice(0, 180) + '…' : src) : '— (Türkçe metin boş)')
+      : (f.hint ? h('small', { class: 'f-hint' }, f.hint) : null);
+    const box = h('label', { class: 'f' + (f.w ? ' w-' + f.w : '') + (foreign && src.trim() && !val.trim() ? ' t-missing' : '') },
+      h('span', { class: 'f-label' }, f.label, extra), input, hint);
+    return box;
+  }
+
+  /* bir alan agacindaki cevrilebilir metinleri topla */
+  function collect(fields, obj, out = []) {
+    fields.forEach((f) => {
+      if (f.type === 'row') collect(f.fields, obj, out);
+      else if (f.type === 'list') { const arr = read(obj, f); if (Array.isArray(arr)) arr.forEach((it) => collect(f.fields, it, out)); }
+      else if (translatable(f)) out.push({ obj, f });
+    });
+    return out;
+  }
+  const allEntries = () => PAGES.filter((p) => p.fields).flatMap((p) => collect(p.fields, content));
+  const missingIn = (entries, l) => entries.filter(({ obj, f }) => { const v = read(obj, f); return trOf(v).trim() && !inLang(v, l).trim(); });
+  async function translateEntries(entries, l, onStep) {
+    const todo = missingIn(entries, l);
+    let done = 0;
+    for (let i = 0; i < todo.length; i += 40) {
+      const part = todo.slice(i, i + 40);
+      const r = await api('/api/admin/translate', { method: 'POST', body: JSON.stringify({ target: l, texts: part.map(({ obj, f }) => trOf(read(obj, f))) }) });
+      part.forEach(({ obj, f }, k) => { if (r.texts[k]) setLangValue(obj, f, l, r.texts[k]); });
+      done += part.length; onStep && onStep(done, todo.length);
+    }
+    return done;
   }
 
   function imageField(f, obj) {
@@ -474,10 +556,10 @@
       box.innerHTML = '';
       count.textContent = arr.length + ' öğe';
       arr.forEach((item, i) => {
-        const titleText = () => item[f.titleKey] || 'Adsız';
+        const titleText = () => shown(item[f.titleKey], lang) || 'Adsız';
         const title = h('span', { class: 'li-title' }, titleText());
         const move = (d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; open.clear(); changed(); draw(); };
-        const tools = h('span', { class: 'li-tools' },
+        const tools = lang !== 'tr' ? h('span', { class: 'li-tools' }) : h('span', { class: 'li-tools' },
           h('button', { type: 'button', title: 'Yukarı taşı', disabled: i === 0, onclick: (e) => { e.stopPropagation(); move(-1); }, html: svg('<path d="m6 15 6-6 6 6"/>') }),
           h('button', { type: 'button', title: 'Aşağı taşı', disabled: i === arr.length - 1, onclick: (e) => { e.stopPropagation(); move(1); }, html: svg('<path d="m6 9 6 6 6-6"/>') }),
           h('button', { type: 'button', title: 'Çoğalt', onclick: (e) => { e.stopPropagation(); arr.splice(i + 1, 0, clone(item)); open.clear(); open.add(i + 1); changed(); draw(); }, html: svg('<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>') }),
@@ -485,7 +567,7 @@
 
         if (f.compact) {
           box.append(h('div', { class: 'li li-compact' }, h('span', { class: 'li-n' }, String(i + 1).padStart(2, '0')),
-            h('div', { class: 'li-inline' }, f.fields.map((x) => renderField(x, item))), tools));
+            h('div', { class: 'li-inline' }, f.fields.map((x) => renderField(x, item)).filter(Boolean)), tools));
           return;
         }
         const isOpen = open.has(i);
@@ -496,7 +578,7 @@
         const card = h('div', { class: 'li' + (isOpen ? ' open' : '') },
           h('div', { class: 'li-head', onclick: () => { const o = body.hidden; body.hidden = !o; card.classList.toggle('open', o); o ? open.add(i) : open.delete(i); } },
             h('span', { class: 'li-n' }, String(i + 1).padStart(2, '0')), th,
-            h('span', { class: 'li-name' }, title, f.subKey && item[f.subKey] ? h('small', {}, item[f.subKey]) : null),
+            h('span', { class: 'li-name' }, title, f.subKey && item[f.subKey] ? h('small', {}, shown(item[f.subKey], lang)) : null),
             tools, h('span', { class: 'chev', html: svg('<path d="m6 9 6 6 6-6"/>') })),
           body);
         box.append(card);
@@ -506,7 +588,7 @@
     return h('div', { class: 'f list-f' },
       h('div', { class: 'list-head' }, h('span', { class: 'f-label' }, f.label), count),
       box,
-      h('button', { type: 'button', class: 'b b-dashed', onclick: () => { arr.push(clone(f.newItem || {})); open.add(arr.length - 1); changed(); draw(); } }, '+ Yeni ekle'));
+      lang !== 'tr' ? null : h('button', { type: 'button', class: 'b b-dashed', onclick: () => { arr.push(clone(f.newItem || {})); open.add(arr.length - 1); changed(); draw(); } }, '+ Yeni ekle'));
   }
 
   async function uploadFile(file) {
@@ -609,7 +691,7 @@
           } },
             h('i', { class: 'dot' }),
             h('div', { class: 'msg-who' }, h('strong', {}, m.name), h('span', {}, m.company || m.email)),
-            h('span', { class: 'msg-subj' }, m.subject),
+            h('span', { class: 'msg-subj' }, m.lang && m.lang !== 'tr' ? h('b', { class: 'lang-tag' }, LANG_SHORT[m.lang] || m.lang) : null, m.subject),
             h('p', { class: 'msg-snip' }, m.message.slice(0, 90)),
             h('time', {}, d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' · ' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }))),
           body);
@@ -638,6 +720,75 @@
     });
     root.append(drop, grid);
     fillMediaGrid(grid, false);
+  }
+
+  async function renderLanguages(root) {
+    if (!content.languages) content.languages = {};
+    const all = allEntries();
+    /* 1) yayindaki diller + ilerleme */
+    const rows = ['en', 'zh'].map((l) => {
+      const total = all.filter(({ obj, f }) => trOf(read(obj, f)).trim()).length;
+      const miss = missingIn(all, l).length;
+      const pct = total ? Math.round(((total - miss) / total) * 100) : 100;
+      const cb = h('input', { type: 'checkbox', checked: content.languages[l] !== false, onchange: () => { content.languages[l] = cb.checked; st.textContent = cb.checked ? 'Yayında' : 'Gizli'; changed(); } });
+      const st = h('span', { class: 'st' }, cb.checked ? 'Yayında' : 'Gizli');
+      const prog = h('div', { class: 'lp-bar' }, h('i', { style: 'width:' + pct + '%' }));
+      const btn = miss ? h('button', { type: 'button', class: 'b b-sm b-primary', onclick: async () => {
+        btn.disabled = true;
+        try {
+          const n = await translateEntries(all, l, (d, t) => { btn.textContent = `Çevriliyor… ${d}/${t}`; });
+          toast(`${n} alan ${LANG_NAME[l]}ye çevrildi. Kontrol edip kaydedin.`); renderPage();
+        } catch (e) { toast(e.message, 'err'); btn.disabled = false; btn.textContent = 'Eksikleri Türkçeden çevir'; }
+      } }, 'Eksikleri Türkçeden çevir') : null;
+      return h('li', { class: 'lp-row' },
+        h('span', { class: 'lp-flag' }, LANG_SHORT[l]),
+        h('div', { class: 'lp-main' }, h('strong', {}, LANG_NAME[l], h('small', { class: 'muted' }, ' · /' + l + '/')), prog,
+          h('small', { class: 'muted' }, miss ? `${total - miss}/${total} alan çevrildi · ${miss} eksik` : `Tüm metinler çevrildi (${total} alan) ✓`)),
+        h('div', { class: 'lp-act' }, btn, h('button', { type: 'button', class: 'b b-sm b-ghost', onclick: () => { setLang(l); location.hash = '#/hero'; } }, 'Düzenle')),
+        h('label', { class: 'lp-pub' }, st, h('span', { class: 'sw' }, cb, h('i'))));
+    });
+    root.append(h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('h3', {}, 'Site dilleri'), h('p', { class: 'muted' }, 'Türkçe ana dildir. Kapalı bir dil sitedeki dil seçicide görünmez. Değişiklikler "Kaydet" ile yayına alınır.')),
+      h('ul', { class: 'lp-list' }, rows),
+      h('p', { class: 'muted small-note' }, 'İpucu: Bir dilin metinlerini düzenlemek için sağ üstteki TR / EN / 中文 seçicisini kullanın. Boş bırakılan alanlarda sitede Türkçe metin gösterilir.')));
+
+    /* 2) ceviri servisi */
+    const card = h('div', { class: 'card' }, h('p', { class: 'muted pad' }, 'Yükleniyor…'));
+    root.append(card);
+    let st;
+    try { st = await api('/api/admin/translate/status'); } catch (e) { card.innerHTML = ''; card.append(h('p', { class: 'pad' }, e.message)); return; }
+    card.innerHTML = '';
+    const sel = h('select', { disabled: st.source === 'env' }, st.providers.map((p) => h('option', { value: p.id, selected: p.id === st.provider }, p.name)));
+    const key = h('input', { type: 'password', class: 'mono', placeholder: st.configured ? 'Kayıtlı: ' + st.masked : 'API anahtarını yapıştırın', autocomplete: 'off', disabled: st.source === 'env' });
+    const state = h('p', { class: 'svc-state ' + (st.configured ? 'ok' : 'off') }, h('i'),
+      st.configured ? `${st.providerName} bağlı${st.source === 'env' ? ' (sunucu ortam değişkeninden)' : ''}` : 'Çeviri servisi bağlı değil — "Türkçeden çevir" butonları çalışmaz');
+    const saveBtn = h('button', { type: 'button', class: 'b b-primary', disabled: st.source === 'env', onclick: async () => {
+      try {
+        const body = { provider: sel.value }; if (key.value.trim()) body.key = key.value.trim();
+        await api('/api/admin/translate/settings', { method: 'PUT', body: JSON.stringify(body) });
+        toast('Çeviri servisi kaydedildi'); renderPage();
+      } catch (e) { toast(e.message, 'err'); }
+    } }, 'Kaydet');
+    const test = h('button', { type: 'button', class: 'b b-ghost', disabled: !st.configured, onclick: async () => {
+      try { const r = await api('/api/admin/translate', { method: 'POST', body: JSON.stringify({ target: 'en', texts: ['Elektronik komponent tedariki'] }) }); toast('Bağlantı çalışıyor: "' + r.texts[0] + '"'); } catch (e) { toast(e.message, 'err'); }
+    } }, 'Bağlantıyı test et');
+    const remove = st.source === 'panel' ? h('button', { type: 'button', class: 'b b-ghost danger', onclick: async () => {
+      if (!confirm('Kayıtlı API anahtarı silinsin mi?')) return;
+      await api('/api/admin/translate/settings', { method: 'PUT', body: JSON.stringify({ key: '' }) }); toast('Anahtar silindi'); renderPage();
+    } }, 'Anahtarı sil') : null;
+    card.append(
+      h('div', { class: 'card-head' }, h('h3', {}, 'Otomatik çeviri servisi'), h('p', { class: 'muted' }, '"Türkçeden çevir" butonları bu servisi kullanır. Çeviriler taslaktır; yayına almadan önce kontrol edin, özellikle Çince metinleri mümkünse Çince bilen birine okutun.')),
+      state,
+      h('div', { class: 'fields' },
+        h('div', { class: 'f-row' },
+          h('label', { class: 'f w-sm' }, h('span', { class: 'f-label' }, 'Servis'), sel),
+          h('label', { class: 'f' }, h('span', { class: 'f-label' }, 'API anahtarı'), key,
+            h('small', { class: 'f-hint' }, 'Anahtar yalnızca sunucuda saklanır, siteye ve önizlemeye gönderilmez.'))),
+        h('div', { class: 'btn-row' }, saveBtn, test, remove)),
+      h('div', { class: 'svc-help' },
+        h('p', {}, h('b', {}, 'DeepL (önerilen): '), 'deepl.com/pro-api adresinden ücretsiz "DeepL API Free" hesabı açın; ayda 500.000 karakter ücretsizdir (bu sitenin tamamı yaklaşık 15.000 karakter). Hesap → API Keys bölümündeki anahtarı buraya yapıştırın.'),
+        h('p', {}, h('b', {}, 'Google Translate: '), 'Google Cloud Console\'da Cloud Translation API\'yi açıp bir API anahtarı oluşturun; ayda 500.000 karakter ücretsizdir.'),
+        h('p', { class: 'muted' }, 'Sunucu yöneticisi için: anahtar DEEPL_API_KEY veya GOOGLE_TRANSLATE_KEY ortam değişkeniyle de verilebilir; bu durumda panelden değiştirilemez.')));
   }
 
   function renderAccount(root) {
@@ -673,6 +824,7 @@
       nav.append(h('a', { href: '#/' + p.id, class: (p.id === current ? 'on' : '') + (hidden ? ' hid' : '') },
         h('span', { class: 'ni', html: svg(p.icon) }), h('span', { class: 'nt' }, p.title),
         p.id === 'messages' && unread ? h('b', { class: 'badge' }, String(unread)) : null,
+        lang !== 'tr' && p.fields && missingIn(collect(p.fields, content), lang).length ? h('b', { class: 'badge t-badge', title: 'Çevrilmemiş alan' }, String(missingIn(collect(p.fields, content), lang).length)) : null,
         hidden ? h('small', { class: 'hid-tag' }, 'gizli') : null));
     });
   }
@@ -688,13 +840,30 @@
     root.scrollTop = 0;
     const inner = h('div', { class: 'page' });
     if (p.desc) inner.append(h('p', { class: 'page-desc' }, p.desc));
+    if (lang !== 'tr' && !p.custom) inner.append(langBanner(p));
     if (p.custom) p.custom(inner);
+    else if (lang !== 'tr' && !hasT(p.fields)) inner.append(h('div', { class: 'card empty-state' }, h('h3', {}, 'Bu sayfada çevrilecek metin yok'), h('p', { class: 'muted' }, 'Görseller, renkler, bağlantılar ve ayarlar tüm dillerde ortaktır; Türkçe ekrandan değiştirilir.')));
     else inner.append(h('div', { class: 'card' }, renderFields(p.fields, content)));
     root.append(inner);
     buildNav();
     $('.app').classList.remove('nav-open');
     $('#togglePreview').disabled = Boolean(p.noPreview);
     applyPreview();
+  }
+  function langBanner(p) {
+    const entries = collect(p.fields || [], content);
+    const miss = missingIn(entries, lang).length;
+    const info = h('p', {}, h('b', {}, LANG_NAME[lang] + ' metinleri düzenliyorsunuz. '),
+      'Boş bırakılan alanlarda sitede Türkçe metin gösterilir. Görsel, bağlantı ve ayarlar Türkçe ekrandan değiştirilir.');
+    const btn = miss ? h('button', { type: 'button', class: 'b b-sm b-primary', onclick: async () => {
+      btn.disabled = true;
+      try {
+        const n = await translateEntries(entries, lang, (d, t) => { btn.textContent = `Çevriliyor… ${d}/${t}`; });
+        toast(n + ' alan çevrildi. Kontrol edip kaydedin.'); renderPage();
+      } catch (e) { toast(e.message, 'err'); btn.disabled = false; btn.textContent = 'Boş alanları Türkçeden çevir'; }
+    } }, 'Boş alanları Türkçeden çevir') : null;
+    return h('div', { class: 'lang-banner' }, h('span', { class: 'lb-flag' }, LANG_SHORT[lang]),
+      h('div', { class: 'lb-text' }, info, h('small', {}, miss ? miss + ' alan henüz çevrilmedi' : 'Bu sayfadaki tüm metinler çevrildi ✓')), btn);
   }
   function applyPreview() {
     const p = pageById[current] || {};
@@ -735,7 +904,7 @@
     try {
       const win = frame.contentWindow;
       pvScroll = !jump && win ? win.scrollY : null;
-      const html = await api('/api/admin/preview', { method: 'POST', body: JSON.stringify(content) });
+      const html = await api('/api/admin/preview?lang=' + lang, { method: 'POST', body: JSON.stringify(content) });
       frame.onload = () => {
         const w = frame.contentWindow, d = frame.contentDocument;
         d.documentElement.style.scrollBehavior = 'auto';
@@ -802,6 +971,16 @@
     if (isDirty() && !confirm('Kaydedilmemiş değişiklikler var. Yine de çıkılsın mı?')) return;
     await api('/api/admin/logout', { method: 'POST' }); content = null; showLogin();
   });
+  /* ust cubuk: duzenlenen dil */
+  const langSeg = h('div', { class: 'seg lang-seg', title: 'Düzenlenen dil' }, LANGS.map((l) => h('button', { type: 'button', 'data-l': l, class: l === lang ? 'on' : '', onclick: () => setLang(l) }, LANG_SHORT[l])));
+  $('.bar-actions').prepend(langSeg);
+  function setLang(l) {
+    lang = l;
+    [...langSeg.children].forEach((b) => b.classList.toggle('on', b.dataset.l === l));
+    document.body.classList.toggle('foreign', l !== 'tr');
+    const open = $('.bar-actions a[target=_blank]'); if (open) open.href = l === 'tr' ? '/' : '/' + l + '/';
+    renderPage();
+  }
   $('#menuBtn').addEventListener('click', () => $('.app').classList.toggle('nav-open'));
   window.addEventListener('hashchange', () => content && route());
 

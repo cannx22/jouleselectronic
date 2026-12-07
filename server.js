@@ -5,6 +5,8 @@ const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
 const { renderSite, renderNewsIndex, renderArticle } = require('./views/site');
+const { FOREIGN, META, enabledLangs, applySeed } = require('./lib/i18n');
+const translator = require('./lib/translate');
 
 const PORT = process.env.PORT || 3080;
 const ROOT = __dirname;
@@ -28,6 +30,8 @@ const FILES = {
   content: path.join(DATA_DIR, 'content.json'),
   auth: path.join(DATA_DIR, 'auth.json'),
   messages: path.join(DATA_DIR, 'messages.json'),
+  settings: path.join(DATA_DIR, 'settings.json'), // ceviri servisi anahtari vb. (icerikten ayri, onizlemeye gitmez)
+  seed: path.join(ROOT, 'data', 'i18n-seed.json'),
 };
 
 /* ---------- storage helpers ---------- */
@@ -58,6 +62,31 @@ if (!fs.existsSync(FILES.auth)) {
 }
 
 let content = readJSON(FILES.content, readJSON(FILES.defaults, {}));
+/* cok dil: ceviri taslagini bir kez, Turkcesi degismemis alanlara uygula */
+function seedTranslations(c) {
+  const seed = readJSON(FILES.seed, {});
+  const n = applySeed(c, seed);
+  if (Object.keys(seed).length) c.i18nSeed = 1;
+  if (!c.languages) c.languages = { en: true, zh: true };
+  return n;
+}
+/* tek seferlik: sirket unvani "Ltd. Şti." -> "A.Ş." (canli sitedeki eski icerik icin) */
+{
+  const f = content.footer || {};
+  const cur = f.copyright;
+  const tr = cur && typeof cur === 'object' ? cur.tr : cur;
+  if (typeof tr === 'string' && /Ltd\.?\s*Şti\.?/i.test(tr)) {
+    const fixed = tr.replace(/(San\.?\s*ve\s*Tic\.?\s*)?Ltd\.?\s*Şti\.?/i, 'A.Ş.').replace(/\s{2,}/g, ' ');
+    if (cur && typeof cur === 'object') cur.tr = fixed; else f.copyright = fixed;
+    writeJSON(FILES.content, content);
+    console.log('  Şirket unvanı güncellendi: ' + fixed);
+  }
+}
+if (!content.i18nSeed) {
+  const n = seedTranslations(content);
+  writeJSON(FILES.content, content);
+  console.log(`  Çeviri taslağı uygulandı: ${n} alan`);
+}
 
 /* ---------- sessions ---------- */
 const sessions = new Map(); // token -> expires
@@ -103,25 +132,35 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/', (req, res) => {
-  res.type('html').send(renderSite(content));
-});
-
-app.get('/haberler', (req, res) => res.type('html').send(renderNewsIndex(content)));
-app.get('/haberler/:slug', (req, res, next) => {
-  const html = renderArticle(content, String(req.params.slug));
-  if (!html) return next();
-  res.type('html').send(html);
-});
+const origin = (req) => `${req.protocol}://${req.get('host')}`;
+const langRoutes = (lang, prefix) => {
+  const on = (req, res, next) => (enabledLangs(content).includes(lang) ? next() : res.redirect(302, '/'));
+  app.get(prefix || '/', on, (req, res) => res.type('html').send(renderSite(content, lang, { origin: origin(req) })));
+  const news = (prefix || '') + '/' + META[lang].newsPath;
+  app.get(news, on, (req, res) => res.type('html').send(renderNewsIndex(content, lang, { origin: origin(req) })));
+  app.get(news + '/:slug', on, (req, res, next) => {
+    const html = renderArticle(content, String(req.params.slug), lang, { origin: origin(req) });
+    if (!html) return next();
+    res.type('html').send(html);
+  });
+};
+langRoutes('tr', '');
+FOREIGN.forEach((l) => langRoutes(l, '/' + l));
 
 if (UPLOAD_DIR !== BUNDLED_UPLOADS) app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '1h', index: false }));
 app.use(express.static(path.join(ROOT, 'public'), { maxAge: '1h', index: false }));
 app.get(['/admin', '/admin/'], (req, res) => res.sendFile(path.join(ROOT, 'public', 'admin', 'index.html')));
 
 /* public: contact form */
+const CONTACT_ERR = {
+  tr: { rate: 'Çok fazla deneme. Lütfen biraz sonra tekrar deneyin.', invalid: 'Lütfen ad, geçerli bir e-posta ve mesaj alanlarını doldurun.' },
+  en: { rate: 'Too many attempts. Please try again a little later.', invalid: 'Please fill in your name, a valid email address and your message.' },
+  zh: { rate: '尝试次数过多，请稍后再试。', invalid: '请填写姓名、有效的邮箱地址和留言。' },
+};
 app.post('/api/contact', (req, res) => {
-  if (rateLimit('c:' + req.ip, 5, 10 * 60 * 1000)) return res.status(429).json({ error: 'Çok fazla deneme. Lütfen biraz sonra tekrar deneyin.' });
   const b = req.body || {};
+  const E = CONTACT_ERR[b.lang] || CONTACT_ERR.tr;
+  if (rateLimit('c:' + req.ip, 5, 10 * 60 * 1000)) return res.status(429).json({ error: E.rate });
   if (b.website) return res.json({ ok: true }); // honeypot
   const clip = (v, n) => String(v || '').trim().slice(0, n);
   const msg = {
@@ -134,9 +173,10 @@ app.post('/api/contact', (req, res) => {
     phone: clip(b.phone, 40),
     subject: clip(b.subject, 80),
     message: clip(b.message, 5000),
+    lang: FOREIGN.includes(b.lang) ? b.lang : 'tr',
   };
   if (!msg.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.email) || !msg.message) {
-    return res.status(400).json({ error: 'Lütfen ad, geçerli bir e-posta ve mesaj alanlarını doldurun.' });
+    return res.status(400).json({ error: E.invalid });
   }
   const list = readJSON(FILES.messages, []);
   list.unshift(msg);
@@ -188,12 +228,34 @@ app.put('/api/admin/content', requireAuth, (req, res) => {
 });
 app.post('/api/admin/preview', requireAuth, (req, res) => {
   if (!req.body || typeof req.body !== 'object') return res.status(400).end();
-  try { res.type('html').send(renderSite(req.body)); } catch (e) { res.status(400).send('Önizleme oluşturulamadı: ' + e.message); }
+  const lang = ['tr', ...FOREIGN].includes(req.query.lang) ? req.query.lang : 'tr';
+  try { res.type('html').send(renderSite(req.body, lang)); } catch (e) { res.status(400).send('Önizleme oluşturulamadı: ' + e.message); }
 });
 app.post('/api/admin/reset', requireAuth, (req, res) => {
   content = readJSON(FILES.defaults, {});
+  seedTranslations(content);
   writeJSON(FILES.content, content);
   res.json(content);
+});
+
+/* admin: ceviri servisi */
+const settings = () => readJSON(FILES.settings, {});
+app.get('/api/admin/translate/status', requireAuth, (req, res) => res.json(translator.status(settings())));
+app.put('/api/admin/translate/settings', requireAuth, (req, res) => {
+  const b = req.body || {};
+  const cur = settings();
+  const tr = { ...(cur.translate || {}) };
+  if (b.provider !== undefined) tr.provider = translator.PROVIDERS[b.provider] ? b.provider : 'deepl';
+  if (typeof b.key === 'string') tr.key = b.key.trim().slice(0, 300);
+  writeJSON(FILES.settings, { ...cur, translate: tr });
+  res.json(translator.status(settings()));
+});
+app.post('/api/admin/translate', requireAuth, async (req, res) => {
+  if (rateLimit('t:' + req.ip, 120, 10 * 60 * 1000)) return res.status(429).json({ error: 'Çok fazla çeviri isteği. Birkaç dakika sonra tekrar deneyin.' });
+  const { target, texts } = req.body || {};
+  if (!FOREIGN.includes(target) || !Array.isArray(texts) || !texts.length || texts.length > 50) return res.status(400).json({ error: 'Geçersiz çeviri isteği.' });
+  const clean = texts.map((t) => String(t ?? '').slice(0, 20000));
+  try { res.json({ texts: await translator.translate(settings(), clean, target) }); } catch (e) { res.status(400).json({ error: e.message }); }
 });
 
 /* admin: media */

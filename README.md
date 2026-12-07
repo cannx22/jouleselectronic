@@ -27,3 +27,12 @@ Ortam değişkenleri: `PORT` (varsayılan 3080), `STORAGE_DIR` (verilirse içeri
 ## Panelde düzenlenebilenler
 Firma bilgileri, logolar, favicon, harita · renk paleti · menü ve üst bar · SEO · her ana sayfa bölümü
 (göster/gizle, metinler, görseller, listeler: ekle/sil/çoğalt/sırala) · footer · gelen mesajlar · medya kütüphanesi · şifre.
+
+## Çok dil (TR / EN / 中文)
+
+- Adresler: `/` Türkçe, `/en/` İngilizce, `/zh/` Çince; haberler `/haberler/…`, `/en/news/…`, `/zh/news/…`.
+- Çevrilebilir bir metin alanı ya düz string (Türkçe) ya da `{ "tr": "…", "en": "…", "zh": "…" }` nesnesidir. Boş çeviride Türkçe gösterilir (`lib/i18n.js`).
+- Admin: sağ üstteki TR / EN / 中文 seçicisi düzenlenen dili değiştirir. **Diller & Çeviri** sayfasından diller yayına alınır/gizlenir ve çeviri servisi bağlanır.
+- "Türkçeden çevir": DeepL veya Google Translate (`lib/translate.js`). Anahtar panelden (`data/settings.json`) ya da `DEEPL_API_KEY` / `GOOGLE_TRANSLATE_KEY` ortam değişkeniyle verilir.
+- `data/i18n-seed.json`: varsayılan metinlerin çeviri taslağı. Sunucu ilk açılışta, Türkçesi değişmemiş alanlara bir kez uygular.
+- Çince sayfada Google Fonts ve Google Haritalar yüklenmez (Çin anakarasında engelli).
