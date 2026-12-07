@@ -82,6 +82,17 @@ function seedTranslations(c) {
     console.log('  Şirket unvanı güncellendi: ' + fixed);
   }
 }
+/* tek seferlik: varsayilan gorselli slaytlara depodaki elektronik videolarini bagla (canli sitedeki eski icerik icin) */
+if (!content.heroVideoSeed && content.hero && Array.isArray(content.hero.slides)) {
+  const VID = { '/uploads/pcb-dark.jpg': '/uploads/video-lehim.mp4', '/uploads/pcb-green.jpg': '/uploads/video-pcb.mp4', '/uploads/components.jpg': '/uploads/video-cip.mp4' };
+  let n = 0;
+  content.hero.slides.forEach((s) => {
+    if (s && !s.video && VID[s.image] && fs.existsSync(path.join(UPLOAD_DIR, path.basename(VID[s.image])))) { s.video = VID[s.image]; s.media = 'video'; n++; }
+  });
+  content.heroVideoSeed = 1;
+  writeJSON(FILES.content, content);
+  if (n) console.log(`  Slaytlara video bağlandı: ${n}`);
+}
 if (!content.i18nSeed) {
   const n = seedTranslations(content);
   writeJSON(FILES.content, content);
