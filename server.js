@@ -84,7 +84,7 @@ function seedTranslations(c) {
 }
 /* tek seferlik: varsayilan gorselli slaytlara depodaki elektronik videolarini bagla (canli sitedeki eski icerik icin) */
 if (!content.heroVideoSeed && content.hero && Array.isArray(content.hero.slides)) {
-  const VID = { '/uploads/pcb-dark.jpg': '/uploads/video-lehim.mp4', '/uploads/pcb-green.jpg': '/uploads/video-pcb.mp4', '/uploads/components.jpg': '/uploads/video-cip.mp4' };
+  const VID = { '/uploads/pcb-dark.jpg': '/uploads/video-cip.mp4', '/uploads/pcb-green.jpg': '/uploads/video-pcb.mp4', '/uploads/components.jpg': '/uploads/video-dizgi.mp4' };
   let n = 0;
   content.hero.slides.forEach((s) => {
     if (s && !s.video && VID[s.image] && fs.existsSync(path.join(UPLOAD_DIR, path.basename(VID[s.image])))) { s.video = VID[s.image]; s.media = 'video'; n++; }
@@ -92,6 +92,16 @@ if (!content.heroVideoSeed && content.hero && Array.isArray(content.hero.slides)
   content.heroVideoSeed = 1;
   writeJSON(FILES.content, content);
   if (n) console.log(`  Slaytlara video bağlandı: ${n}`);
+}
+/* tek seferlik: 3. slayta dizgi makinesi videosu (eski varsayilan videolardan biriyse) */
+if (!content.heroVideoSlide3 && content.hero && Array.isArray(content.hero.slides)) {
+  const s3 = content.hero.slides[2];
+  if (s3 && ['/uploads/video-lehim.mp4', '/uploads/video-cip.mp4'].includes(s3.video) && fs.existsSync(path.join(UPLOAD_DIR, 'video-dizgi.mp4'))) {
+    s3.video = '/uploads/video-dizgi.mp4'; s3.media = 'video';
+    console.log('  3. slayta dizgi videosu bağlandı');
+  }
+  content.heroVideoSlide3 = 1;
+  writeJSON(FILES.content, content);
 }
 if (!content.i18nSeed) {
   const n = seedTranslations(content);
